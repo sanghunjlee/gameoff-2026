@@ -1,7 +1,5 @@
 extends Control
 
-signal assemble_item(item)
-
 enum ItemType {
     TOP_BUN,
     BOTTOM_BUN,
@@ -27,8 +25,6 @@ enum ItemType {
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
     hide_all_items()
-    # Global.current_item = 0
-    # show_ingredient(Global.current_item)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -46,27 +42,26 @@ func hide_all_items() -> void:
     mustard.visible = false
     mayo.visible = false
 
-func show_ingredient(current_item: int) -> void:
+func show_ingredient(current_item: String) -> void:
     hide_all_items()
-    # print(ItemType.TOP_BUN)
     match current_item:
-        ItemType.TOP_BUN:
+        "top_bun":
             top_bun.visible = true
-        ItemType.BOTTOM_BUN:
+        "bottom_bun":
             bottom_bun.visible = true
-        ItemType.CHEESE:
+        "cheese":
             cheese.visible = true
-        ItemType.LETTUCE:
+        "lettuce":
             lettuce.visible = true
-        ItemType.PATTY:
+        "patty":
             patty.visible = true
-        ItemType.PICKLE:
+        "pickle":
             pickle.visible = true
-        ItemType.KETCHUP:
+        "ketchup":
             ketchup.visible = true
-        ItemType.MUSTARD:
+        "mustard":
             mustard.visible = true
-        ItemType.MAYO:
+        "mayo":
             mayo.visible = true
         _:
             pass

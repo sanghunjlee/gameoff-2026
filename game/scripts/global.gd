@@ -1,11 +1,11 @@
 extends Node
 
-var default_patience: int = 15.0
+signal score_updated
+
+var default_patience: int = 30.0
 
 var score: int = 0
 var patience: float = 0.0
-
-var current_item: int = -1 #starts off as none of the possible ingredient items
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,6 +19,7 @@ func _process(delta: float) -> void:
 
 func add_score(points: int) -> void:
     score += points
+    score_updated.emit()
     print("Score updated. Current score: %d" % score)
 
 func decrease_patience(amount: float) -> void:

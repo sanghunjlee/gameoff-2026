@@ -237,12 +237,52 @@ offset_top = -34.0
 offset_right = 118.0
 offset_bottom = 133.0
 
-[node name="BurgerAssembly" parent="." unique_id=1178385274 instance=ExtResource("19_8g3t5")]
+[node name="BurgerDisplay" type="Control" parent="." unique_id=116468734]
+anchors_preset = 0
+offset_left = 330.0
+offset_top = 230.0
+offset_right = 370.0
+offset_bottom = 270.0
+
+[node name="BurgerItemOne" parent="BurgerDisplay" unique_id=334089568 instance=ExtResource("19_8g3t5")]
+unique_name_in_owner = true
 layout_mode = 1
-offset_left = 305.0
-offset_top = 225.0
-offset_right = 305.0
-offset_bottom = 225.0
+offset_right = -40.0
+offset_bottom = 33.0
+pivot_offset = Vector2(24, 243)
+
+[node name="BurgerItemTwo" parent="BurgerDisplay" unique_id=1178385274 instance=ExtResource("19_8g3t5")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_top = -3.0
+offset_bottom = 30.0
+pivot_offset = Vector2(24, 243)
+
+[node name="BurgerItemThree" parent="BurgerDisplay" unique_id=463759895 instance=ExtResource("19_8g3t5")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_top = -6.0
+offset_bottom = -6.0
+
+[node name="BurgerItemFour" parent="BurgerDisplay" unique_id=266744863 instance=ExtResource("19_8g3t5")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_top = -10.0
+offset_bottom = -10.0
+
+[node name="BurgerItemFive" parent="BurgerDisplay" unique_id=127256296 instance=ExtResource("19_8g3t5")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_top = -14.0
+offset_bottom = -14.0
+
+[node name="BurgerItemSix" parent="BurgerDisplay" unique_id=581188467 instance=ExtResource("19_8g3t5")]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 1.0
+offset_top = -18.0
+offset_right = 1.0
+offset_bottom = -18.0
 
 [node name="PatienceTimer" type="Timer" parent="." unique_id=1125396419]
 unique_name_in_owner = true
