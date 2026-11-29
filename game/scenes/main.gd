@@ -199,6 +199,7 @@ func reset_patience_timer() -> void:
 func _on_patience_timer_run_out() -> void:
     patience_timer.stop()
     zombie_dialogue.text = "Game over!"
+    game_over()
 
 func _on_score_updated() -> void:
     score_label.text = "Score: %d" % Global.score
@@ -207,3 +208,8 @@ func _on_score_updated() -> void:
 func _on_generate_order_button_pressed() -> void:
     print("Current Time Left: ", patience_timer.get_time_left())
     # new_customer.emit()
+
+
+# Function to handle game over
+func game_over() -> void:
+    Global.change_scene(Global.GAMEOVER_SCENE)

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dk7rnnaia45av"]
 
+[ext_resource type="Script" uid="uid://dc3u6wupteh85" path="res://game/scenes/gameover/gameover_scene.gd" id="1_6bdul"]
 [ext_resource type="Texture2D" uid="uid://dnpg6aiwirjhg" path="res://game/assets/gameover-scene/background.png" id="1_a66rh"]
 [ext_resource type="Texture2D" uid="uid://l43mtwlvrpic" path="res://game/assets/gameover-scene/title.png" id="2_6bdul"]
 
@@ -10,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_6bdul")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1308103138]
 layout_mode = 1
@@ -64,10 +66,39 @@ theme_override_constants/margin_bottom = 8
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/PanelContainer/MarginContainer" unique_id=405910025]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=564010430]
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=666918308]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=1681372719]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer" unique_id=1626408305]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=759569049]
+layout_mode = 2
+text = "Total Score:"
+vertical_alignment = 1
+
+[node name="ScoreValue" type="Label" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=351011988]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=564010430]
 layout_mode = 2
 text = "Restart"
 
-[node name="Button2" type="Button" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=825009099]
+[node name="QuitButton" type="Button" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=825009099]
 layout_mode = 2
 text = "Quit	"
+
+[connection signal="pressed" from="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

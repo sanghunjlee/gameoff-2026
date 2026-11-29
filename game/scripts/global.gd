@@ -2,6 +2,11 @@ extends Node
 
 signal score_updated
 
+const TITLE_SCENE: StringName = &"uid://buygd0g5uuhvw"
+const MAIN_SCENE: StringName = &"uid://bdhposm1k8t6u"
+const GAMEOVER_SCENE: StringName = &"uid://dk7rnnaia45av"
+
+
 var default_patience: int = 30.0
 
 var score: int = 0
@@ -15,6 +20,10 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
     pass
+
+# Called when changing scene. 'scene_name' is the const scene declared on this Singleton
+func change_scene(scene_name: StringName) -> void:
+    get_tree().change_scene_to_file(scene_name)
 
 
 func add_score(points: int) -> void:
@@ -32,3 +41,7 @@ func reset_patience() -> void:
 func reset_game() -> void:
     score = 0
     reset_patience()
+
+# Quitting game
+func quit_game() -> void:
+    get_tree().quit()
