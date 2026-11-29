@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cp7ao7ykg4xtn"
-path="res://.godot/imported/zombie_2.png-d5a63aee8fce8e489d4c9ad369d24909.ctex"
+uid="uid://haueivbtaq1m"
+path="res://.godot/imported/zombie.png-ecf40dd30a2ad87810115093f8dfd1f0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://game/assets/zombie_2.png"
-dest_files=["res://.godot/imported/zombie_2.png-d5a63aee8fce8e489d4c9ad369d24909.ctex"]
+source_file="res://game/assets/zombies/zombie.png"
+dest_files=["res://.godot/imported/zombie.png-ecf40dd30a2ad87810115093f8dfd1f0.ctex"]
 
 [params]
 
