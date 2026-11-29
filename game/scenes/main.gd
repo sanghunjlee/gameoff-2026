@@ -85,7 +85,10 @@ func _on_done_button_pressed() -> void:
         order_completed.emit(burger_items)
     else:
         print("Incorrect order. Expected: ", current_order)
-        Global.patience = 0
+        zombie_dialogue.text = "Wrong order. Game Over."
+        patience_timer.stop()
+        patience_timer.timeout.emit()
+    discard_burger()
     burger_items.clear()
 
 # Called when the burger is thrown in the trash
@@ -102,7 +105,6 @@ func _on_order_completed(order: Array) -> void:
     print("Order completed: ", order)
     var points: int = order.size() * 10 
     Global.add_score(points)
-    discard_burger()
     new_customer.emit()
 
 # Helper function to generate a random order for the customer

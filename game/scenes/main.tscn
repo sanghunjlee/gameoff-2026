@@ -187,14 +187,13 @@ item_1/icon = ExtResource("13_cxktm")
 item_2/text = "mayo"
 item_2/icon = ExtResource("14_aju45")
 
-[node name="WrapButton" type="Button" parent="." unique_id=1692138468]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=598688009]
 layout_mode = 0
 offset_left = 251.0
 offset_top = 197.0
-offset_right = 467.0
-offset_bottom = 293.0
-icon = ExtResource("12_6mtf4")
-flat = true
+offset_right = 291.0
+offset_bottom = 237.0
+texture = ExtResource("12_6mtf4")
 
 [node name="DoneButton" type="Button" parent="." unique_id=1106651253]
 layout_mode = 0
@@ -267,22 +266,28 @@ offset_bottom = -6.0
 [node name="BurgerItemFour" parent="BurgerDisplay" unique_id=266744863 instance=ExtResource("19_8g3t5")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_top = -10.0
-offset_bottom = -10.0
+offset_top = -9.0
+offset_bottom = -9.0
 
 [node name="BurgerItemFive" parent="BurgerDisplay" unique_id=127256296 instance=ExtResource("19_8g3t5")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_top = -14.0
-offset_bottom = -14.0
+offset_top = -12.0
+offset_bottom = -12.0
 
 [node name="BurgerItemSix" parent="BurgerDisplay" unique_id=581188467 instance=ExtResource("19_8g3t5")]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 1.0
-offset_top = -18.0
-offset_right = 1.0
-offset_bottom = -18.0
+offset_top = -15.0
+offset_bottom = -15.0
+
+[node name="WrapButton" type="Button" parent="BurgerDisplay" unique_id=1692138468]
+layout_mode = 0
+offset_left = -79.0
+offset_top = -33.0
+offset_right = 137.0
+offset_bottom = 63.0
+flat = true
 
 [node name="PatienceTimer" type="Timer" parent="." unique_id=1125396419]
 unique_name_in_owner = true
@@ -296,6 +301,6 @@ unique_name_in_owner = true
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/PickleButton" to="." method="_on_pickle_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/CondimentsButton" to="." method="_on_condiments_button_pressed"]
 [connection signal="item_clicked" from="AssemblyStationContainer/TextureRect/CondimentsButton/CondimentsList" to="." method="_on_condiments_list_item_clicked"]
-[connection signal="pressed" from="WrapButton" to="." method="_on_wrap_button_pressed"]
 [connection signal="pressed" from="DoneButton" to="." method="_on_done_button_pressed"]
 [connection signal="pressed" from="GenerateOrderButton" to="." method="_on_generate_order_button_pressed"]
+[connection signal="pressed" from="BurgerDisplay/WrapButton" to="." method="_on_wrap_button_pressed"]
