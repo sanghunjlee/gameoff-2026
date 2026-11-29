@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://dk7rnnaia45av"]
+
+[ext_resource type="Texture2D" uid="uid://dnpg6aiwirjhg" path="res://game/assets/gameover-scene/background.png" id="1_a66rh"]
+[ext_resource type="Texture2D" uid="uid://l43mtwlvrpic" path="res://game/assets/gameover-scene/title.png" id="2_6bdul"]
+
+[node name="GameoverScene" type="Control" unique_id=1783047726]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1308103138]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_a66rh")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1042928042]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 180
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=69835363]
+layout_mode = 2
+texture = ExtResource("2_6bdul")
+expand_mode = 3
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1949660239]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 180
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 180
+theme_override_constants/margin_bottom = 41
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer2" unique_id=775009336]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/PanelContainer" unique_id=378484547]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/PanelContainer/MarginContainer" unique_id=405910025]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=564010430]
+layout_mode = 2
+text = "Restart"
+
+[node name="Button2" type="Button" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=825009099]
+layout_mode = 2
+text = "Quit	"
