@@ -21,7 +21,8 @@ var active_ingredient: int = 1
 @onready var seconds_label: Label = %SecsLabel
 @onready var patience_timer: Timer = %PatienceTimer
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
-
+@onready var audio_player_sfx: AudioStreamPlayer = %AudioStreamPlayerSFX
+@onready var dialogue_timer: Timer = %DialogueTimer
 
 @onready var ingredient_one: Node = %BurgerItemOne
 @onready var ingredient_two: Node = %BurgerItemTwo
@@ -30,8 +31,13 @@ var active_ingredient: int = 1
 @onready var ingredient_five: Node = %BurgerItemFive
 @onready var ingredient_six: Node = %BurgerItemSix
 
+@export var growl_1_sfx: AudioStream
+@export var growl_2_sfx: AudioStream
+@export var chewing_sfx: AudioStream
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+    dialogue_timer.timeout.connect(_on_dialogue_timer_timeout)
     pick_up_item.connect(_on_pick_up_item)
     Global.new_customer.connect(_on_new_customer)
     order_completed.connect(_on_order_completed)
@@ -47,7 +53,8 @@ func _ready() -> void:
     if Global.completed_tutroial:
         Global.new_customer.emit()
 
-    zombie_dialogue.text = "Foood! Or you will be food."
+    do_zombie_dialogue("Foood! Or you will be food.")
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -77,7 +84,9 @@ func _on_new_customer() -> void:
         await animation_player.animation_finished
     #move zombie from left to center
     animation_player.play_section("new_animation", 0.0, 1.0)
-
+    if audio_player_sfx.playing:
+        await audio_player_sfx.finished
+    play_sfx(growl_1_sfx)
 # Functions to handle burger assembly
 
 # Called when adding an item to the burger by pressing on the assembly area
@@ -95,11 +104,11 @@ func _on_wrap_button_pressed() -> void:
 func _on_done_button_pressed() -> void:
     print("Burger completed: ", burger_items)
     if burger_items == Global.current_order:
-        zombie_dialogue.text = "Yum! Safe for now."
+        do_zombie_dialogue("Yum! Safe for now.")
         order_completed.emit(burger_items)
     else:
         print("Incorrect order. Expected: ", current_order)
-        zombie_dialogue.text = "Wrong order. Game Over."
+        do_zombie_dialogue("Wrong order. Game Over.")
         patience_timer.stop()
         patience_timer.timeout.emit()
     discard_burger()
@@ -110,7 +119,7 @@ func _on_trash_button_pressed() -> void:
     if held_item != '':
         held_item = ''
         Input.set_custom_mouse_cursor(load(''))
-        print('Trashed ite,: ', held_item)
+        print('Trashed item: ', held_item)
     else:
         print("Discarded burger: ", burger_items)
         burger_items.clear()
@@ -130,6 +139,8 @@ func _on_order_completed(order: Array) -> void:
     # move from center to left
     animation_player.play_section("new_animation", 1.0, 3.0)
     
+    play_sfx(chewing_sfx)
+
     # Global.current_order = []
     Global.new_customer.emit()
 
@@ -226,11 +237,11 @@ func update_patience_timer() -> void:
             amount = 2.0
         print('Gloabl patience decreased')
         Global.patience -= amount
-        zombie_dialogue.text = "NOT ENOUGH. \nMORE. FASTER."
+        do_zombie_dialogue("NOT ENOUGH. \nMORE. FASTER.")
 
 func _on_patience_timer_run_out() -> void:
     patience_timer.stop()
-    zombie_dialogue.text = "Game over!"
+    do_zombie_dialogue("Game over!")
     game_over()
 
 func _on_score_updated() -> void:
@@ -281,3 +292,17 @@ func _on_game_paused() -> void:
 func game_over() -> void:
     Input.set_custom_mouse_cursor(load(''))
     Global.change_scene(Global.GAMEOVER_SCENE)
+
+func play_sfx(sfx: AudioStream) -> void:
+    audio_player_sfx.stream = sfx
+    audio_player_sfx.play()
+
+func do_zombie_dialogue(dialogue: String) -> void:
+    zombie_dialogue.text = dialogue
+    zombie_dialogue.modulate.a = 1.0
+    dialogue_timer.start()
+
+func _on_dialogue_timer_timeout() -> void:
+    var tween = create_tween()
+    tween.tween_property(zombie_dialogue, "modulate:a", 0.0, 1.0)
+    await tween.finished

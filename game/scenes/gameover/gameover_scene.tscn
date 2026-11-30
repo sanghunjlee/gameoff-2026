@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://l43mtwlvrpic" path="res://game/assets/gameover-scene/title.png" id="2_6bdul"]
 [ext_resource type="Theme" uid="uid://cjn4kvs0jg24o" path="res://game/assets/ui-theme/main_theme.tres" id="4_64bnw"]
 [ext_resource type="FontFile" uid="uid://dvcui7lsds3ws" path="res://game/assets/barcode-font/LibreBarcode39Text-Regular.ttf" id="5_tymh4"]
+[ext_resource type="AudioStream" uid="uid://nu63rver2wgs" path="res://game/assets/sfx/growl_2.wav" id="6_mr3jg"]
 
 [sub_resource type="SystemFont" id="SystemFont_tymh4"]
 font_names = PackedStringArray("Consolas", "Sans-Serif")
@@ -146,6 +147,10 @@ theme_override_font_sizes/font_size = 18
 text = "261129 1558"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=915389039]
+stream = ExtResource("6_mr3jg")
+autoplay = true
 
 [connection signal="pressed" from="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

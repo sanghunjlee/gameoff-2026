@@ -2,11 +2,14 @@
 
 [ext_resource type="Script" uid="uid://cejqlykn8wr8x" path="res://game/scenes/main.gd" id="1_gp8w2"]
 [ext_resource type="Texture2D" uid="uid://haueivbtaq1m" path="res://game/assets/zombies/zombie.png" id="2_6mtf4"]
+[ext_resource type="AudioStream" uid="uid://d2emf4etiwy1c" path="res://game/assets/sfx/growl_1.wav" id="2_l2mdx"]
 [ext_resource type="Texture2D" uid="uid://bl8lefc54d75i" path="res://game/assets/assembly-station/bg.png" id="2_up76o"]
+[ext_resource type="AudioStream" uid="uid://nu63rver2wgs" path="res://game/assets/sfx/growl_2.wav" id="3_it4cv"]
 [ext_resource type="Texture2D" uid="uid://dih23hiaesqhb" path="res://game/assets/assembly-station/timer.png" id="4_2k0y4"]
 [ext_resource type="Texture2D" uid="uid://1ao6upgncjc2" path="res://game/assets/assembly-station/assembly-table.png" id="4_ejk4j"]
 [ext_resource type="FontFile" uid="uid://c1wrmj6gk8qxn" path="res://game/assets/pixel-font/LCDBlock.ttf" id="4_gb62m"]
 [ext_resource type="Texture2D" uid="uid://b6l8yehfh0lrs" path="res://game/assets/assembly-station/trashbin.png" id="4_l3qal"]
+[ext_resource type="AudioStream" uid="uid://dil04v7yfxc2b" path="res://game/assets/sfx/chewing.wav" id="4_s00s3"]
 [ext_resource type="Texture2D" uid="uid://d2o32ek5u8584" path="res://game/assets/assembly-station/buns.png" id="5_l3qal"]
 [ext_resource type="Texture2D" uid="uid://s6f4p6hkq5mw" path="res://game/assets/assembly-station/trashbin-hl.png" id="5_po0j3"]
 [ext_resource type="Texture2D" uid="uid://cd086d6sb4kf3" path="res://game/assets/assembly-station/cheese.png" id="7_12hk3"]
@@ -29,10 +32,10 @@
 [ext_resource type="PackedScene" uid="uid://sdb0wmbu0k0e" path="res://game/scenes/burger_assembly.tscn" id="19_8g3t5"]
 [ext_resource type="Texture2D" uid="uid://cu3oh8j6h3wbc" path="res://game/assets/assembly-station/box-open.png" id="25_wuya7"]
 [ext_resource type="Texture2D" uid="uid://5wnudbl7dmwv" path="res://game/assets/assembly-station/box-closed.png" id="26_b35pm"]
+[ext_resource type="PackedScene" uid="uid://d1rybmi505qnn" path="res://game/scenes/tutorial.tscn" id="26_po0j3"]
 [ext_resource type="Texture2D" uid="uid://hliphncbe0lc" path="res://game/assets/assembly-station/box-hover.png" id="27_up76o"]
 [ext_resource type="PackedScene" uid="uid://bpcothx26bjxd" path="res://game/scenes/order_sheet.tscn" id="31_2k0y4"]
-[ext_resource type="AudioStream" uid="uid://7hqo8ms5iusi" path="res://game/assets/project46.ogg" id="32_gb62m"]
-[ext_resource type="PackedScene" uid="uid://d1rybmi505qnn" path="res://game/scenes/tutorial.tscn" id="26_po0j3"]
+[ext_resource type="AudioStream" uid="uid://7hqo8ms5iusi" path="res://game/assets/sfx/project46.ogg" id="32_gb62m"]
 
 [sub_resource type="Animation" id="Animation_l2mdx"]
 length = 0.001
@@ -92,6 +95,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gp8w2")
+growl_1_sfx = ExtResource("2_l2mdx")
+growl_2_sfx = ExtResource("3_it4cv")
+chewing_sfx = ExtResource("4_s00s3")
 
 [node name="Background" type="TextureRect" parent="." unique_id=625962303]
 layout_mode = 0
@@ -103,11 +109,16 @@ texture = ExtResource("2_up76o")
 unique_name_in_owner = true
 z_index = 5
 layout_mode = 0
-offset_left = 291.0
-offset_top = 152.0
-offset_right = 360.0
-offset_bottom = 175.0
+offset_left = 171.0
+offset_top = 148.0
+offset_right = 499.0
+offset_bottom = 171.0
 text = "Blargh."
+horizontal_alignment = 1
+
+[node name="DialogueTimer" type="Timer" parent="Background/ZombieDialogue" unique_id=623546557]
+unique_name_in_owner = true
+wait_time = 1.5
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Background" unique_id=1058004828]
 unique_name_in_owner = true
@@ -442,10 +453,14 @@ text = "Order:"
 [node name="PatienceTimer" type="Timer" parent="." unique_id=1125396419]
 unique_name_in_owner = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=630482704]
+[node name="AudioStreamPlayerMusic" type="AudioStreamPlayer" parent="." unique_id=630482704]
 stream = ExtResource("32_gb62m")
 volume_db = -18.049
 autoplay = true
+parameters/looping = true
+
+[node name="AudioStreamPlayerSFX" type="AudioStreamPlayer" parent="." unique_id=1026575980]
+unique_name_in_owner = true
 
 [node name="Tutorial" parent="." unique_id=745132680 instance=ExtResource("26_po0j3")]
 visible = false
