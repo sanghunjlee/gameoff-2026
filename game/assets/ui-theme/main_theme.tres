@@ -1,0 +1,56 @@
+[gd_resource type="Theme" format=3 uid="uid://cjn4kvs0jg24o"]
+
+[ext_resource type="Texture2D" uid="uid://c0jbeugpocfjn" path="res://game/assets/ui-theme/receipt-texture.png" id="1_m1y1j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mkxw"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m1y1j"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.6, 0.6, 0.6, 0.5882353)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vp3jw"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+draw_center = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ksf6d"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.6, 0.6, 0.6, 0.78431374)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3b3e2"]
+texture = ExtResource("1_m1y1j")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="SystemFont" id="SystemFont_vp3jw"]
+font_names = PackedStringArray("Consolas", "Sans-Serif")
+
+[resource]
+default_font = SubResource("SystemFont_vp3jw")
+Button/colors/font_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+Button/colors/font_disabled_color = Color(0.627451, 0.627451, 0.627451, 1)
+Button/colors/font_focus_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+Button/colors/font_hover_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+Button/colors/font_hover_pressed_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+Button/colors/font_pressed_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_5mkxw")
+Button/styles/hover = SubResource("StyleBoxFlat_m1y1j")
+Button/styles/normal = SubResource("StyleBoxFlat_vp3jw")
+Button/styles/pressed = SubResource("StyleBoxFlat_ksf6d")
+Label/colors/font_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_3b3e2")
