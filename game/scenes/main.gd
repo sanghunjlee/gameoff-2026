@@ -17,6 +17,8 @@ var active_ingredient: int = 1
 @onready var order_label: Label = %OrderLabel
 @onready var score_label: Label = %ScoreLabel
 @onready var patience_label: Label = %PatienceLabel
+@onready var minutes_label: Label = %MinsLabel
+@onready var seconds_label: Label = %SecsLabel
 @onready var patience_timer: Timer = %PatienceTimer
 
 @onready var ingredient_one: Node = %BurgerItemOne
@@ -44,7 +46,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-    patience_label.text = "Time Left: %.1d" %patience_timer.time_left 
+    minutes_label.text = "%02d" % int(patience_timer.time_left / 60)
+    seconds_label.text = "%02d" % (int(patience_timer.time_left) % 60)
+    # patience_label.text = "Time Left: %.1d" %patience_timer.time_left 
 
 
 # Functions to handle game events such as item pickup and new customers
@@ -257,3 +261,10 @@ func change_cursor_to_item(item: String) -> void:
 # Function to handle game over
 func game_over() -> void:
     Global.change_scene(Global.GAMEOVER_SCENE)
+
+
+func _on_order_sheet_gui_input(event: InputEvent):
+    if event is InputEventMouseButton and \
+    event.button_index == MouseButton.MOUSE_BUTTON_LEFT and \
+    !event.double_click and event.pressed:
+        print("yo")

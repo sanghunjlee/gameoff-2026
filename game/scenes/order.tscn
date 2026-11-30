@@ -15,36 +15,32 @@ offset_right = 133.0
 offset_bottom = 187.0
 script = ExtResource("1_fipyv")
 
-[node name="OrderContainer" type="VSplitContainer" parent="." unique_id=860152507]
-layout_mode = 2
-split_offsets = PackedInt32Array(0, 0, 0, 0, 0)
-
-[node name="Ingredient1" type="TextureRect" parent="OrderContainer" unique_id=1033054712]
+[node name="Ingredient1" type="TextureRect" parent="." unique_id=1033054712]
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("1_ql37t")
 
-[node name="Ingredient2" type="TextureRect" parent="OrderContainer" unique_id=483400754]
+[node name="Ingredient2" type="TextureRect" parent="." unique_id=483400754]
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("2_rqm7t")
 
-[node name="Ingredient3" type="TextureRect" parent="OrderContainer" unique_id=846678921]
+[node name="Ingredient3" type="TextureRect" parent="." unique_id=846678921]
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("3_fipyv")
 
-[node name="Ingredient4" type="TextureRect" parent="OrderContainer" unique_id=728318641]
+[node name="Ingredient4" type="TextureRect" parent="." unique_id=728318641]
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("2_vpeg6")
 
-[node name="Ingredient5" type="TextureRect" parent="OrderContainer" unique_id=226597642]
+[node name="Ingredient5" type="TextureRect" parent="." unique_id=226597642]
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("5_ro6vj")
 
-[node name="Ingredient6" type="TextureRect" parent="OrderContainer" unique_id=1310954616]
+[node name="Ingredient6" type="TextureRect" parent="." unique_id=1310954616]
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("6_3mg4t")

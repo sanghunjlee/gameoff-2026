@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cejqlykn8wr8x" path="res://game/scenes/main.gd" id="1_gp8w2"]
 [ext_resource type="Texture2D" uid="uid://haueivbtaq1m" path="res://game/assets/zombies/zombie.png" id="2_6mtf4"]
+[ext_resource type="Texture2D" uid="uid://bl8lefc54d75i" path="res://game/assets/assembly-station/bg.png" id="2_up76o"]
+[ext_resource type="Texture2D" uid="uid://dih23hiaesqhb" path="res://game/assets/assembly-station/timer.png" id="4_2k0y4"]
 [ext_resource type="Texture2D" uid="uid://1ao6upgncjc2" path="res://game/assets/assembly-station/assembly-table.png" id="4_ejk4j"]
+[ext_resource type="FontFile" uid="uid://c1wrmj6gk8qxn" path="res://game/assets/pixel-font/LCDBlock.ttf" id="4_gb62m"]
 [ext_resource type="Texture2D" uid="uid://b6l8yehfh0lrs" path="res://game/assets/assembly-station/trashbin.png" id="4_l3qal"]
 [ext_resource type="Texture2D" uid="uid://d2o32ek5u8584" path="res://game/assets/assembly-station/buns.png" id="5_l3qal"]
 [ext_resource type="Texture2D" uid="uid://s6f4p6hkq5mw" path="res://game/assets/assembly-station/trashbin-hl.png" id="5_po0j3"]
@@ -25,6 +28,24 @@
 [ext_resource type="PackedScene" uid="uid://mljpvx1bcnrn" path="res://game/scenes/order.tscn" id="18_q1x0e"]
 [ext_resource type="Texture2D" uid="uid://duxqf7x5npyvg" path="res://game/assets/assembly-station/condiments-hl.png" id="19_4y8en"]
 [ext_resource type="PackedScene" uid="uid://sdb0wmbu0k0e" path="res://game/scenes/burger_assembly.tscn" id="19_8g3t5"]
+[ext_resource type="Texture2D" uid="uid://cu3oh8j6h3wbc" path="res://game/assets/assembly-station/box-open.png" id="25_wuya7"]
+[ext_resource type="Texture2D" uid="uid://5wnudbl7dmwv" path="res://game/assets/assembly-station/box-closed.png" id="26_b35pm"]
+[ext_resource type="Texture2D" uid="uid://hliphncbe0lc" path="res://game/assets/assembly-station/box-hover.png" id="27_up76o"]
+[ext_resource type="Theme" uid="uid://cjn4kvs0jg24o" path="res://game/assets/ui-theme/main_theme.tres" id="31_gb62m"]
+[ext_resource type="Texture2D" uid="uid://dtl347u0sernv" path="res://game/assets/burger-drawings/chhees.png" id="33_l2mdx"]
+[ext_resource type="Texture2D" uid="uid://cqo2a10xwmmd2" path="res://game/assets/burger-drawings/lettuce (2).png" id="34_it4cv"]
+[ext_resource type="Texture2D" uid="uid://fgbljk1xvkm3" path="res://game/assets/burger-drawings/patty.png" id="35_s00s3"]
+[ext_resource type="Texture2D" uid="uid://dxql0a6o4tlr1" path="res://game/assets/burger-drawings/pickles.png" id="36_oj08a"]
+
+[sub_resource type="Theme" id="Theme_gb62m"]
+default_font = ExtResource("4_gb62m")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v5vfr"]
+texture = ExtResource("4_2k0y4")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l3vl3"]
 load_path = "res://.godot/imported/trashbin-hl.png-833b6e792b5b2ad19dd77ab719e4a51e.ctex"
@@ -38,8 +59,25 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gp8w2")
 
-[node name="Zombie" type="TextureRect" parent="." unique_id=591014906]
+[node name="Background" type="TextureRect" parent="." unique_id=625962303]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_up76o")
+
+[node name="ZombieDialogue" type="Label" parent="Background" unique_id=517190413]
 unique_name_in_owner = true
+z_index = 5
+layout_mode = 0
+offset_left = 400.0
+offset_top = 73.0
+offset_right = 455.0
+offset_bottom = 96.0
+text = "Blargh."
+
+[node name="Zombie" type="TextureRect" parent="Background" unique_id=591014906]
+unique_name_in_owner = true
+z_index = -1
 layout_mode = 0
 offset_left = 267.0
 offset_top = 6.0
@@ -49,14 +87,82 @@ texture = ExtResource("2_6mtf4")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="ZombieDialogue" type="Label" parent="Zombie" unique_id=517190413]
-unique_name_in_owner = true
+[node name="Timer" type="PanelContainer" parent="Background" unique_id=450066869]
 layout_mode = 0
-offset_left = 119.0
-offset_top = 39.0
-offset_right = 174.0
-offset_bottom = 62.0
-text = "Blargh."
+offset_left = 526.0
+offset_top = 6.0
+offset_right = 633.0
+offset_bottom = 61.0
+theme = SubResource("Theme_gb62m")
+theme_override_styles/panel = SubResource("StyleBoxTexture_v5vfr")
+
+[node name="PatienceLabel" type="Label" parent="Background/Timer" unique_id=1102615332]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Patience:"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/Timer" unique_id=285829482]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/Timer/HBoxContainer" unique_id=1981470212]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_bottom = -8
+
+[node name="MinsLabel" type="Label" parent="Background/Timer/HBoxContainer/MarginContainer" unique_id=1692323709]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/Timer/HBoxContainer" unique_id=1449328]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/Timer/HBoxContainer/VBoxContainer" unique_id=199389268]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_bottom = -8
+
+[node name="SecsLabel" type="Label" parent="Background/Timer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=300190079]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Background/Timer/HBoxContainer/VBoxContainer" unique_id=698256183]
+layout_mode = 2
+theme_override_constants/margin_top = -2
+theme_override_constants/margin_bottom = -2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/Timer/HBoxContainer/VBoxContainer/MarginContainer2" unique_id=1369979042]
+custom_minimum_size = Vector2(37, 0)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="Background/Timer/HBoxContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=2000638019]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "M"
+vertical_alignment = 2
+
+[node name="Label2" type="Label" parent="Background/Timer/HBoxContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=1385898098]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "S"
+horizontal_alignment = 2
+vertical_alignment = 2
 
 [node name="AssemblyStationContainer" type="Control" parent="." unique_id=1036721007]
 anchors_preset = 0
@@ -205,6 +311,7 @@ offset_left = 83.0
 offset_top = 35.0
 offset_right = 123.0
 offset_bottom = 75.0
+mouse_filter = 1
 
 [node name="BurgerItemOne" parent="AssemblyStationContainer/WrapButton/BurgerDisplay" unique_id=334089568 instance=ExtResource("19_8g3t5")]
 unique_name_in_owner = true
@@ -212,6 +319,7 @@ layout_mode = 1
 offset_right = -40.0
 offset_bottom = 33.0
 pivot_offset = Vector2(24, 243)
+mouse_filter = 1
 
 [node name="BurgerItemTwo" parent="AssemblyStationContainer/WrapButton/BurgerDisplay" unique_id=1178385274 instance=ExtResource("19_8g3t5")]
 unique_name_in_owner = true
@@ -219,38 +327,46 @@ layout_mode = 1
 offset_top = -4.0
 offset_bottom = 29.0
 pivot_offset = Vector2(24, 243)
+mouse_filter = 1
 
 [node name="BurgerItemThree" parent="AssemblyStationContainer/WrapButton/BurgerDisplay" unique_id=463759895 instance=ExtResource("19_8g3t5")]
 unique_name_in_owner = true
 layout_mode = 1
 offset_top = -8.0
 offset_bottom = -8.0
+mouse_filter = 1
 
 [node name="BurgerItemFour" parent="AssemblyStationContainer/WrapButton/BurgerDisplay" unique_id=266744863 instance=ExtResource("19_8g3t5")]
 unique_name_in_owner = true
 layout_mode = 1
 offset_top = -12.0
 offset_bottom = -12.0
+mouse_filter = 1
 
 [node name="BurgerItemFive" parent="AssemblyStationContainer/WrapButton/BurgerDisplay" unique_id=127256296 instance=ExtResource("19_8g3t5")]
 unique_name_in_owner = true
 layout_mode = 1
 offset_top = -16.0
 offset_bottom = -16.0
+mouse_filter = 1
 
 [node name="BurgerItemSix" parent="AssemblyStationContainer/WrapButton/BurgerDisplay" unique_id=581188467 instance=ExtResource("19_8g3t5")]
 unique_name_in_owner = true
 layout_mode = 1
 offset_top = -20.0
 offset_bottom = -20.0
+mouse_filter = 1
 
-[node name="DoneButton" type="Button" parent="." unique_id=1106651253]
+[node name="DoneButton" type="TextureButton" parent="." unique_id=72871375]
 layout_mode = 0
-offset_left = 511.0
-offset_top = 284.0
-offset_right = 582.0
-offset_bottom = 338.0
-text = "DONE"
+offset_left = 493.0
+offset_top = 222.0
+offset_right = 597.0
+offset_bottom = 350.0
+texture_normal = ExtResource("25_wuya7")
+texture_pressed = ExtResource("26_b35pm")
+texture_hover = ExtResource("27_up76o")
+texture_focused = ExtResource("27_up76o")
 
 [node name="GenerateOrderButton" type="Button" parent="." unique_id=1911785388]
 layout_mode = 0
@@ -269,15 +385,6 @@ offset_right = 49.0
 offset_bottom = 26.0
 text = "Score:"
 
-[node name="PatienceLabel" type="Label" parent="." unique_id=1102615332]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 530.0
-offset_top = 3.0
-offset_right = 601.0
-offset_bottom = 26.0
-text = "Patience:"
-
 [node name="OrderLabel" type="Label" parent="." unique_id=993228662]
 unique_name_in_owner = true
 layout_mode = 0
@@ -287,12 +394,199 @@ offset_right = 173.0
 offset_bottom = 25.0
 text = "Order:"
 
-[node name="Order" parent="." unique_id=788535762 instance=ExtResource("18_q1x0e")]
+[node name="OrderSheet" type="Control" parent="." unique_id=1818726591]
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 37.0
+offset_right = 24.0
+offset_bottom = 41.0
+theme = ExtResource("31_gb62m")
+
+[node name="PanelContainer" type="PanelContainer" parent="OrderSheet" unique_id=930219663]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 32.0
-offset_right = 118.0
-offset_bottom = 199.0
+offset_right = 4.0
+offset_bottom = 4.0
+
+[node name="MarginContainer" type="MarginContainer" parent="OrderSheet/PanelContainer" unique_id=1916412873]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OrderSheet/PanelContainer/MarginContainer" unique_id=1232490874]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 1
+
+[node name="Label" type="Label" parent="OrderSheet/PanelContainer/MarginContainer/VBoxContainer" unique_id=1860248295]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "ORDER"
+vertical_alignment = 1
+
+[node name="Order" parent="OrderSheet/PanelContainer/MarginContainer/VBoxContainer" unique_id=788535762 instance=ExtResource("18_q1x0e")]
+layout_mode = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="OrderSheet" unique_id=719498060]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="OrderSheet/CanvasLayer" unique_id=1774050563]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="OrderGuidePanel" type="PanelContainer" parent="OrderSheet/CanvasLayer/ColorRect" unique_id=1025148102]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.5
+offset_top = -17.5
+offset_right = 86.5
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("31_gb62m")
+
+[node name="MarginContainer" type="MarginContainer" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel" unique_id=1858560017]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="GridContainer" type="GridContainer" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer" unique_id=1045794346]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="TextureRect" type="TextureRect" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1404508419]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("7_aju45")
+
+[node name="Label" type="Label" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=544170992]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Top Bun"
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1455474656]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("33_l2mdx")
+
+[node name="Label2" type="Label" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1897819101]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Cheese"
+vertical_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1273171661]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("34_it4cv")
+
+[node name="Label3" type="Label" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=257147512]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Lettuce"
+vertical_alignment = 1
+
+[node name="TextureRect4" type="TextureRect" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1889539863]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("35_s00s3")
+
+[node name="Label4" type="Label" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1351527764]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Patty"
+vertical_alignment = 1
+
+[node name="TextureRect5" type="TextureRect" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1269927592]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("36_oj08a")
+
+[node name="Label5" type="Label" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=782022764]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Pickle"
+vertical_alignment = 1
+
+[node name="TextureRect6" type="TextureRect" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=465465682]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("12_r75lq")
+
+[node name="Label6" type="Label" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=252222505]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Ketchup"
+vertical_alignment = 1
+
+[node name="TextureRect7" type="TextureRect" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1161412596]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("13_cxktm")
+
+[node name="Label7" type="Label" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1441416142]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Mustard"
+vertical_alignment = 1
+
+[node name="TextureRect8" type="TextureRect" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=701044328]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("14_aju45")
+
+[node name="Label8" type="Label" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=551330871]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Mayonaise"
+vertical_alignment = 1
+
+[node name="TextureRect9" type="TextureRect" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=1797870154]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("8_q1x0e")
+
+[node name="Label9" type="Label" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel/MarginContainer/GridContainer" unique_id=857669905]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Bottom Bun"
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OrderSheet/CanvasLayer/ColorRect/OrderGuidePanel" unique_id=1567133265]
+layout_mode = 2
 
 [node name="PatienceTimer" type="Timer" parent="." unique_id=1125396419]
 unique_name_in_owner = true
@@ -309,3 +603,4 @@ unique_name_in_owner = true
 [connection signal="pressed" from="AssemblyStationContainer/WrapButton" to="." method="_on_wrap_button_pressed"]
 [connection signal="pressed" from="DoneButton" to="." method="_on_done_button_pressed"]
 [connection signal="pressed" from="GenerateOrderButton" to="." method="_on_generate_order_button_pressed"]
+[connection signal="gui_input" from="OrderSheet/PanelContainer" to="." method="_on_order_sheet_gui_input"]
