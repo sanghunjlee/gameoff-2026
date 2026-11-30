@@ -1,6 +1,7 @@
 extends Node
 
 signal score_updated
+signal new_order
 
 const TITLE_SCENE: StringName = &"uid://buygd0g5uuhvw"
 const MAIN_SCENE: StringName = &"uid://bdhposm1k8t6u"
@@ -11,6 +12,8 @@ var default_patience: int = 30.0
 
 var score: int = 0
 var patience: float = 0.0
+var order_completed: int = 0
+var current_order: Array = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -40,6 +43,7 @@ func reset_patience() -> void:
 
 func reset_game() -> void:
     score = 0
+    current_order = []
     reset_patience()
 
 # Quitting game

@@ -59,11 +59,12 @@ func _on_pick_up_item(item: String) -> void:
 # Currently in used
 func _on_new_customer() -> void:
     # zombie_dialogue.text = "Foood! Or you will be food."
-    current_order = generate_order()
-    show_order()
-    Global.reset_patience()
+    # current_order = generate_order()
+    # show_order()
+    # Global.reset_patience()
     reset_patience_timer()
     patience_timer.start()
+    Global.new_order.emit()
 
 # Functions to handle burger assembly
 
@@ -75,12 +76,12 @@ func _on_wrap_button_pressed() -> void:
     active_ingredient = active_ingredient + 1
     burger_items.push_front(held_item)
     print("Adding %s to burger" % held_item)
-    held_item = ""
+    # held_item = ""
 
 # Called when the burger is completed by pressing the done button
 func _on_done_button_pressed() -> void:
     print("Burger completed: ", burger_items)
-    if burger_items == current_order:
+    if burger_items == Global.current_order:
         zombie_dialogue.text = "Yum! Safe for now."
         order_completed.emit(burger_items)
     else:
@@ -105,48 +106,40 @@ func _on_order_completed(order: Array) -> void:
     print("Order completed: ", order)
     var points: int = order.size() * 10 
     Global.add_score(points)
+    Global.order_completed += 1
+    # Global.current_order = []
     new_customer.emit()
-
-# Helper function to generate a random order for the customer
-func generate_order() -> Array:
-    var order: Array = []
-    var num_items: int = randi() % 6 + 1 # Up to Six Ingredients, Between 1 and 6 items
-    var possible_items: Array = ["top_bun", "bottom_bun", "pickle", "patty", "lettuce", "cheese", "mayo", "mustard", "ketchup"]
-    
-    for i in range(num_items):
-        var item: String = possible_items[randi() % possible_items.size()]
-        order.append(item)
-    
-    print("Customer ordered: ", order)
-    return order
-
-func show_order() -> void:
-    order_label.visible = true
-    order_label.text = "Order: \n" 
-    for item in current_order:
-        order_label.text += item + "\n"
-
 
 # Functions to handle selected ingredients from UI button elements
 
 # Toggle the list of selectable bun items upon clicking the buns
 func _on_buns_button_pressed() -> void:
     buns_list.visible = not buns_list.visible
+    condiments_list.visible = false
 
 func _on_pickle_button_pressed() -> void:
     pick_up_item.emit("pickle")
+    condiments_list.visible = false
+    buns_list.visible = false
 
 func _on_patty_button_pressed() -> void:
     pick_up_item.emit("patty")
+    condiments_list.visible = false
+    buns_list.visible = false
 
 func _on_lettuce_button_pressed() -> void:
     pick_up_item.emit("lettuce")
+    condiments_list.visible = false
+    buns_list.visible = false
 
 func _on_cheese_button_pressed() -> void:
     pick_up_item.emit("cheese")
+    condiments_list.visible = false
+    buns_list.visible = false
 
 func _on_condiments_button_pressed() -> void:
     condiments_list.visible = not condiments_list.visible
+    buns_list.visible = false
 
 # Functions to handle selection of items from a possible list of ingredients
 
@@ -195,8 +188,17 @@ func discard_burger() -> void:
 
 # Reset patience timer to global patience value, may decrease as game progress
 func reset_patience_timer() -> void:
+    update_patience_timer()
     patience_timer.set_wait_time(Global.patience)
     print("Timer reseted successfully. Time set to: ", patience_timer.get_wait_time())
+
+func update_patience_timer() -> void:
+    if Global.patience <= 5.0:
+        pass
+    elif Global.order_completed <= 5:
+        pass
+    elif Global.order_completed % 5 == 0:
+        Global.patience -= 5.0
 
 func _on_patience_timer_run_out() -> void:
     patience_timer.stop()
@@ -208,8 +210,9 @@ func _on_score_updated() -> void:
 
 # Placeholder button for testing certain codes before implementing "Test" button
 func _on_generate_order_button_pressed() -> void:
-    print("Current Time Left: ", patience_timer.get_time_left())
+    # print("Current Time Left: ", patience_timer.get_time_left())
     # new_customer.emit()
+    Global.new_order.emit()
 
 
 # Function to handle game over

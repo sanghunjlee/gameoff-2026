@@ -13,3 +13,4 @@ func _on_quit_button_pressed():
 
 func _on_restart_button_pressed():
     Global.change_scene(Global.MAIN_SCENE)
+    Global.reset_game()

@@ -1,12 +1,104 @@
 extends VBoxContainer
 
+# Stores the path for image assets for each burger ingredient
 
+var top_bun_path: String = 'res://game/assets/burger-drawings/bun-top.png'
+var bottom_bun_path: String = 'res://game/assets/burger-drawings/bun-bottom.png'
+var cheese_path: String = 'res://game/assets/burger-drawings/chhees.png'
+var lettuce_path: String = 'res://game/assets/burger-drawings/lettuce (2).png'
+var patty_path: String = 'res://game/assets/burger-drawings/patty.png'
+var pickles_path: String = 'res://game/assets/burger-drawings/pickles.png'
+var mayo_path: String = 'res://game/assets/burger-drawings/maayo.png'
+var mustard_path: String = 'res://game/assets/burger-drawings/mustard.png'
+var ketchup_path: String = 'res://game/assets/burger-drawings/ketchup.png'
+
+@onready var ingredient_one: TextureRect = %Ingredient1
+@onready var ingredient_two: TextureRect = %Ingredient2
+@onready var ingredient_three: TextureRect = %Ingredient3
+@onready var ingredient_four: TextureRect = %Ingredient4
+@onready var ingredient_five: TextureRect = %Ingredient5
+@onready var ingredient_six: TextureRect = %Ingredient6
+
+var ingredient_number: int = 1
+var order: Array = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-    pass # Replace with function body.
-
+    reset_order()
+    Global.new_order.connect(_on_order_generated)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
     pass
+
+func reset_order() -> void:
+    order = []
+    ingredient_one.texture = null
+    ingredient_two.texture = null
+    ingredient_three.texture = null
+    ingredient_four.texture = null
+    ingredient_five.texture = null
+    ingredient_six.texture = null
+
+func show_all() -> void:
+    ingredient_one.visible = true
+    ingredient_two.visible = true
+    ingredient_three.visible = true
+    ingredient_four.visible = true
+    ingredient_five.visible = true
+    ingredient_six.visible = true
+
+# Helper function to generate a random order for the customer
+func _on_order_generated() -> void:
+    reset_order()
+    var num_items: int = randi() % 6 + 1 # Up to Six Ingredients, Between 1 and 6 items
+    var possible_items: Array = ["top_bun", "bottom_bun", "pickle", "patty", "lettuce", "cheese", "mayo", "mustard", "ketchup"]
+    
+    for i in range(num_items):
+        var item: String = possible_items[randi() % possible_items.size()]
+        var path: String = choose_path(item)
+        match i:
+            0:
+                ingredient_one.texture = load(path)
+            1:
+                ingredient_two.texture = load(path)
+            2:
+                ingredient_three.texture = load(path)
+            3:
+                ingredient_four.texture = load(path)
+            4:
+                ingredient_five.texture = load(path)
+            5:
+                ingredient_six.texture = load(path)
+            _:
+                pass
+                print('Exceed order array limit')
+        order.append(item)
+    
+    print("Customer ordered: ", order)
+    Global.current_order = order
+
+
+func choose_path(item: String) -> String:
+    match item:
+        'top_bun':
+            return top_bun_path
+        'bottom_bun':
+            return bottom_bun_path
+        'pickle':
+            return pickles_path
+        'patty':
+            return patty_path
+        'lettuce':
+            return lettuce_path
+        'cheese':
+            return cheese_path
+        'mayo':
+            return mayo_path
+        'mustard':
+            return mustard_path
+        'ketchup':
+            return ketchup_path
+        _:
+            return ''
+            print('No matching path found.')
