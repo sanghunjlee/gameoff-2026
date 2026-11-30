@@ -11,7 +11,8 @@ var burger_items: Array = []
 var current_order: Array = []
 var active_ingredient: int = 1
 
-@onready var buns_list: CanvasItem = %BunList
+@onready var buns_popup: PanelContainer = %BunsPopup
+@onready var buns_list: ItemList = %BunList
 @onready var condiments_popup: PanelContainer = %CondimentsPopup
 @onready var condiments_list: ItemList = %CondimentsList
 @onready var zombie: TextureRect = %Zombie
@@ -49,7 +50,7 @@ func _ready() -> void:
     Global.game_paused.connect(_on_game_paused)
     Global.game_resumed.connect(_on_game_resumed)
 
-    buns_list.visible = false
+    buns_popup.visible = false
     condiments_popup.visible = false
     order_label.visible = false
     if Global.completed_tutroial:
@@ -149,39 +150,50 @@ func _on_order_completed(order: Array) -> void:
 
 # Toggle the list of selectable bun items upon clicking the buns
 func _on_buns_button_pressed() -> void:
-    buns_list.visible = not buns_list.visible
+    buns_popup.visible = not buns_popup.visible
     condiments_popup.visible = false
 
 func _on_pickle_button_pressed() -> void:
     pick_up_item.emit("pickle")
     condiments_popup.visible = false
-    buns_list.visible = false
+    buns_popup.visible = false
 
 func _on_patty_button_pressed() -> void:
     pick_up_item.emit("patty")
     condiments_popup.visible = false
-    buns_list.visible = false
+    buns_popup.visible = false
 
 func _on_lettuce_button_pressed() -> void:
     pick_up_item.emit("lettuce")
     condiments_popup.visible = false
-    buns_list.visible = false
+    buns_popup.visible = false
 
 func _on_cheese_button_pressed() -> void:
     pick_up_item.emit("cheese")
     condiments_popup.visible = false
-    buns_list.visible = false
+    buns_popup.visible = false
 
 func _on_condiments_button_pressed() -> void:
     condiments_popup.visible = not condiments_popup.visible
-    buns_list.visible = false
+    buns_popup.visible = false
 
 # Functions to handle selection of items from a possible list of ingredients
 
 func _on_bun_list_item_clicked(index: int, at_position: Vector2, mouse_button_index: int) -> void:
-    var selection: String = buns_list.get_item_text(index)
-    pick_up_item.emit(selection)
-    buns_list.visible = false
+    var selection: String = ""
+    match index:
+        0: selection = "top_bun"
+        1: selection = "bottom_bun"
+
+    if selection == "":
+        # Shouldn't happen. something went wrong
+        print_debug("Selection is empty. Shouldn't happen..")
+    else:
+        pick_up_item.emit(selection)
+
+    buns_popup.visible = false
+    # reset selection
+    buns_list.deselect_all()
 
 func _on_condiments_list_item_clicked(index: int, at_position: Vector2, mouse_button_index: int) -> void:
     var selection: String = ""

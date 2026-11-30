@@ -258,24 +258,28 @@ texture_pressed = ExtResource("7_vief3")
 texture_hover = ExtResource("7_vief3")
 texture_focused = ExtResource("7_vief3")
 
-[node name="MarginContainer" type="MarginContainer" parent="AssemblyStationContainer/TextureRect/BunsButton" unique_id=464252938]
+[node name="BunsPopup" type="PanelContainer" parent="AssemblyStationContainer/TextureRect/BunsButton" unique_id=1369883113]
+unique_name_in_owner = true
+visible = false
+z_index = 10
 layout_mode = 0
 offset_left = -33.0
 offset_top = -74.0
 offset_right = 73.0
 offset_bottom = -1.0
+theme = ExtResource("27_it4cv")
 
-[node name="BunList" type="ItemList" parent="AssemblyStationContainer/TextureRect/BunsButton/MarginContainer" unique_id=1506389091]
+[node name="BunList" type="ItemList" parent="AssemblyStationContainer/TextureRect/BunsButton/BunsPopup" unique_id=1506389091]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 allow_reselect = true
 allow_search = false
-max_text_lines = 2
+auto_width = true
+auto_height = true
 item_count = 2
-item_0/text = "top_bun"
 item_0/icon = ExtResource("7_aju45")
-item_1/text = "bottom_bun"
 item_1/icon = ExtResource("8_q1x0e")
 
 [node name="CheeseButton" type="TextureButton" parent="AssemblyStationContainer/TextureRect" unique_id=1671535730]
@@ -335,6 +339,8 @@ texture_focused = ExtResource("19_4y8en")
 
 [node name="CondimentsPopup" type="PanelContainer" parent="AssemblyStationContainer/TextureRect/CondimentsButton" unique_id=1089729601]
 unique_name_in_owner = true
+visible = false
+z_index = 10
 layout_mode = 0
 offset_left = -22.0
 offset_top = -39.0
@@ -484,7 +490,7 @@ mouse_filter = 2
 
 [connection signal="pressed" from="AssemblyStationContainer/TrashButton" to="." method="_on_trash_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/BunsButton" to="." method="_on_buns_button_pressed"]
-[connection signal="item_clicked" from="AssemblyStationContainer/TextureRect/BunsButton/MarginContainer/BunList" to="." method="_on_bun_list_item_clicked"]
+[connection signal="item_clicked" from="AssemblyStationContainer/TextureRect/BunsButton/BunsPopup/BunList" to="." method="_on_bun_list_item_clicked"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/CheeseButton" to="." method="_on_cheese_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/LettuceButton" to="." method="_on_lettuce_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/PattyButton" to="." method="_on_patty_button_pressed"]
