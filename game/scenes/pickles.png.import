@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqo2a10xwmmd2"
-path="res://.godot/imported/lettuce (2).png-6561f6afe63bf4f11fd7b2cf2be7591a.ctex"
+uid="uid://bqykoox7v8tgr"
+path="res://.godot/imported/pickles.png-c3b3acaaa216b5f00562a59a45e6381d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://game/assets/burger-drawings/lettuce (2).png"
-dest_files=["res://.godot/imported/lettuce (2).png-6561f6afe63bf4f11fd7b2cf2be7591a.ctex"]
+source_file="res://game/scenes/pickles.png"
+dest_files=["res://.godot/imported/pickles.png-c3b3acaaa216b5f00562a59a45e6381d.ctex"]
 
 [params]
 
