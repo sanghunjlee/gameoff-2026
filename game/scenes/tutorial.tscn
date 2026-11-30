@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b2fmi1qb53p2g" path="res://game/scenes/tutorial.gd" id="1_tqdgp"]
 [ext_resource type="Texture2D" uid="uid://c0jbeugpocfjn" path="res://game/assets/ui-theme/receipt-texture.png" id="2_r5dsv"]
+[ext_resource type="Theme" uid="uid://cjn4kvs0jg24o" path="res://game/assets/ui-theme/main_theme.tres" id="3_4ieyl"]
 [ext_resource type="Texture2D" uid="uid://n82me52fpe7u" path="res://game/assets/assembly-station/patties.png" id="3_k0r8g"]
 [ext_resource type="Texture2D" uid="uid://ctcl7yg2tkimc" path="res://game/assets/assembly-station/patty-hl.png" id="4_6hpki"]
 [ext_resource type="Texture2D" uid="uid://b6l8yehfh0lrs" path="res://game/assets/assembly-station/trashbin.png" id="5_6hpki"]
@@ -30,9 +31,8 @@ offset_top = 287.0
 offset_right = 229.0
 offset_bottom = 318.0
 scale = Vector2(0.9980349, 1)
-theme_override_colors/font_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+theme = ExtResource("3_4ieyl")
 theme_override_colors/font_hover_color = Color(0.8745098, 0.14509805, 0.3254902, 1)
-theme_override_colors/icon_hover_pressed_color = Color(1, 0.40784314, 1, 1)
 text = "Close"
 flat = true
 
@@ -49,14 +49,14 @@ layout_mode = 2
 
 [node name="Label2" type="Label" parent="Note/MarginContainer/VBoxContainer" unique_id=956847006]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.14622876, 0.14622876, 0.14622873, 1)
+theme = ExtResource("3_4ieyl")
 text = "TUTORIAL"
 horizontal_alignment = 1
 
 [node name="Label3" type="Label" parent="Note/MarginContainer/VBoxContainer" unique_id=1425930919]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.14622876, 0.14622876, 0.14622873, 1)
-text = "---------------------------------------------------------"
+theme = ExtResource("3_4ieyl")
+text = "-----------------------------------------"
 horizontal_alignment = 1
 
 [node name="HFlowContainer" type="HFlowContainer" parent="Note/MarginContainer/VBoxContainer" unique_id=1224799827]
@@ -74,8 +74,8 @@ stretch_mode = 0
 
 [node name="Label" type="Label" parent="Note/MarginContainer/VBoxContainer/HFlowContainer" unique_id=1554000976]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.14622876, 0.14622876, 0.14622873, 1)
-text = "< - Click on ingredients to grab item."
+theme = ExtResource("3_4ieyl")
+text = "<-Click ingredients to grab item."
 
 [node name="HFlowContainer3" type="HFlowContainer" parent="Note/MarginContainer/VBoxContainer" unique_id=106577841]
 layout_mode = 2
@@ -100,7 +100,7 @@ texture = ExtResource("6_4ieyl")
 
 [node name="Label2" type="Label" parent="Note/MarginContainer/VBoxContainer/HFlowContainer3" unique_id=534642408]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.14622876, 0.14622876, 0.14622873, 1)
+theme = ExtResource("3_4ieyl")
 text = "< - Click to assemble burger."
 
 [node name="HFlowContainer2" type="HFlowContainer" parent="Note/MarginContainer/VBoxContainer" unique_id=1385480534]
@@ -118,8 +118,8 @@ stretch_mode = 5
 
 [node name="Label2" type="Label" parent="Note/MarginContainer/VBoxContainer/HFlowContainer2" unique_id=1862161286]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.14622876, 0.14622876, 0.14622873, 1)
-text = "< - Click on trash can to discard item."
+theme = ExtResource("3_4ieyl")
+text = "<-Click trash can to discard."
 
 [node name="HFlowContainer4" type="HFlowContainer" parent="Note/MarginContainer/VBoxContainer" unique_id=1010303438]
 layout_mode = 2
@@ -131,8 +131,14 @@ ignore_texture_size = true
 
 [node name="Label2" type="Label" parent="Note/MarginContainer/VBoxContainer/HFlowContainer4" unique_id=1329701899]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.14622876, 0.14622876, 0.14622873, 1)
-text = "< - Click on box to deliver burger."
+theme = ExtResource("3_4ieyl")
+text = "<-Click on box to deliver burger."
+
+[node name="Label4" type="Label" parent="Note/MarginContainer/VBoxContainer" unique_id=995202414]
+layout_mode = 2
+theme = ExtResource("3_4ieyl")
+text = "-----------------------------------------"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="Note/FinishButton" to="." method="_on_finish_button_pressed"]
 [connection signal="pressed" from="Note/MarginContainer/VBoxContainer/HFlowContainer/TextureButton" to="." method="_on_demo_ingredient_pressed"]

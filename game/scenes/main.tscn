@@ -30,20 +30,6 @@
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l3vl3"]
 load_path = "res://.godot/imported/trashbin-hl.png-833b6e792b5b2ad19dd77ab719e4a51e.ctex"
 
-[sub_resource type="GDScript" id="GDScript_po0j3"]
-script/source = "extends AudioStreamPlayer
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-    pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-    pass
-"
-
 [node name="Main" type="Control" unique_id=1877319954]
 layout_mode = 3
 anchors_preset = 15
@@ -328,10 +314,6 @@ offset_top = 17.0
 offset_right = 187.0
 offset_bottom = 57.0
 mouse_filter = 2
-
-[node name="AudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1084481971]
-unique_name_in_owner = true
-script = SubResource("GDScript_po0j3")
 
 [connection signal="pressed" from="AssemblyStationContainer/TrashButton" to="." method="_on_trash_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/BunsButton" to="." method="_on_buns_button_pressed"]
