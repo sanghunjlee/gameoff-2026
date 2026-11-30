@@ -31,6 +31,8 @@
 [ext_resource type="Texture2D" uid="uid://5wnudbl7dmwv" path="res://game/assets/assembly-station/box-closed.png" id="26_b35pm"]
 [ext_resource type="Texture2D" uid="uid://hliphncbe0lc" path="res://game/assets/assembly-station/box-hover.png" id="27_up76o"]
 [ext_resource type="PackedScene" uid="uid://bpcothx26bjxd" path="res://game/scenes/order_sheet.tscn" id="31_2k0y4"]
+[ext_resource type="PackedScene" uid="uid://d1rybmi505qnn" path="res://game/scenes/tutorial.tscn" id="26_po0j3"]
+
 
 [sub_resource type="Animation" id="Animation_l2mdx"]
 length = 0.001
@@ -78,7 +80,6 @@ texture_margin_left = 8.0
 texture_margin_top = 8.0
 texture_margin_right = 8.0
 texture_margin_bottom = 8.0
-[ext_resource type="PackedScene" uid="uid://d1rybmi505qnn" path="res://game/scenes/tutorial.tscn" id="26_po0j3"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l3vl3"]
 load_path = "res://.godot/imported/trashbin-hl.png-833b6e792b5b2ad19dd77ab719e4a51e.ctex"
