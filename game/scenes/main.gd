@@ -237,7 +237,7 @@ func update_patience_timer() -> void:
             amount = 2.0
         print('Gloabl patience decreased')
         Global.patience -= amount
-        do_zombie_dialogue("NOT ENOUGH. \nMORE. FASTER.")
+        do_zombie_dialogue("NOT ENOUGH. MORE. FASTER.")
 
 func _on_patience_timer_run_out() -> void:
     patience_timer.stop()
