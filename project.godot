@@ -15,7 +15,7 @@ config/description="Lead Programmer: somlostsock
 Lead Composer: soaporsalad
 Lead Artist: kyo_trashbunny"
 config/version="0.1.0"
-run/main_scene="uid://bdhposm1k8t6u"
+run/main_scene="uid://buygd0g5uuhvw"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

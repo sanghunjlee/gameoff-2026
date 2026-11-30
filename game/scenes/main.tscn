@@ -444,6 +444,7 @@ text = "Score:"
 
 [node name="OrderLabel" type="Label" parent="." unique_id=993228662]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_left = 123.0
 offset_top = 2.0
@@ -464,6 +465,7 @@ parameters/looping = true
 unique_name_in_owner = true
 
 [node name="Tutorial" parent="." unique_id=745132680 instance=ExtResource("26_po0j3")]
+visible = false
 z_index = 3
 layout_mode = 0
 anchors_preset = 0

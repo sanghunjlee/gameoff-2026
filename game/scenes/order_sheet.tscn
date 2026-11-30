@@ -58,6 +58,7 @@ layout_mode = 2
 
 [node name="OrderGuide" type="CanvasLayer" parent="." unique_id=503944953]
 unique_name_in_owner = true
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="OrderGuide" unique_id=1262398168]
 anchors_preset = 15
