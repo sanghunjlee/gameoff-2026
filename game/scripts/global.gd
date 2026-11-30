@@ -2,6 +2,8 @@ extends Node
 
 signal score_updated
 signal new_order
+signal game_paused
+signal game_resumed
 
 const TITLE_SCENE: StringName = &"uid://buygd0g5uuhvw"
 const MAIN_SCENE: StringName = &"uid://bdhposm1k8t6u"
@@ -23,6 +25,7 @@ var score: int = 0
 var patience: float = 0.0
 var order_completed: int = 0
 var current_order: Array = []
+var is_paused: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -55,6 +58,14 @@ func reset_game() -> void:
     order_completed = 0
     current_order = []
     reset_patience()
+
+func pause_game() -> void:
+    is_paused = true
+    game_paused.emit()
+
+func resume_game() -> void:
+    is_paused = false
+    game_resumed.emit()
 
 # Quitting game
 func quit_game() -> void:

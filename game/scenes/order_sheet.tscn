@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://bpcothx26bjxd"]
+
+[ext_resource type="Theme" uid="uid://cjn4kvs0jg24o" path="res://game/assets/ui-theme/main_theme.tres" id="1_k784c"]
+[ext_resource type="Script" uid="uid://cvqa6iyfy2amt" path="res://game/scenes/order_sheet.gd" id="2_mbw5n"]
+[ext_resource type="PackedScene" uid="uid://mljpvx1bcnrn" path="res://game/scenes/order.tscn" id="2_mqs33"]
+[ext_resource type="Texture2D" uid="uid://568fdjk4ulla" path="res://game/assets/burger-drawings/bun-top.png" id="3_mbw5n"]
+[ext_resource type="Texture2D" uid="uid://dtl347u0sernv" path="res://game/assets/burger-drawings/chhees.png" id="4_r1h0m"]
+[ext_resource type="Texture2D" uid="uid://cqo2a10xwmmd2" path="res://game/assets/burger-drawings/lettuce (2).png" id="5_hr7n8"]
+[ext_resource type="Texture2D" uid="uid://fgbljk1xvkm3" path="res://game/assets/burger-drawings/patty.png" id="6_124uo"]
+[ext_resource type="Texture2D" uid="uid://dxql0a6o4tlr1" path="res://game/assets/burger-drawings/pickles.png" id="7_tmd5g"]
+[ext_resource type="Texture2D" uid="uid://8xdt2dlr8eam" path="res://game/assets/burger-drawings/ketchup.png" id="8_0sgig"]
+[ext_resource type="Texture2D" uid="uid://ce1x4ewocd3j3" path="res://game/assets/burger-drawings/mustard.png" id="9_ejerh"]
+[ext_resource type="Texture2D" uid="uid://dqs5uqlgxbaj" path="res://game/assets/burger-drawings/maayo.png" id="10_mckss"]
+[ext_resource type="Texture2D" uid="uid://d02ss46fvbo0j" path="res://game/assets/burger-drawings/bun-bottom.png" id="11_e3ela"]
+
+[node name="OrderSheet" type="Control" unique_id=900388759]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 8.0
+offset_bottom = 4.0
+theme = ExtResource("1_k784c")
+script = ExtResource("2_mbw5n")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=34609172]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 4.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=2026518373]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1778990592]
+custom_minimum_size = Vector2(108, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=686719283]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=859403640]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "ORDER"
+vertical_alignment = 1
+
+[node name="InfoButton" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=779513941]
+layout_mode = 2
+text = "?"
+
+[node name="Order" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=788535762 instance=ExtResource("2_mqs33")]
+layout_mode = 2
+
+[node name="OrderGuide" type="CanvasLayer" parent="." unique_id=503944953]
+unique_name_in_owner = true
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="OrderGuide" unique_id=1262398168]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="OrderGuidePanel" type="PanelContainer" parent="OrderGuide/ColorRect" unique_id=1807034159]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.5
+offset_top = -17.5
+offset_right = 86.5
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_k784c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OrderGuide/ColorRect/OrderGuidePanel" unique_id=2083189405]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer" unique_id=3382136]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/HBoxContainer" unique_id=768686584]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ORDER GUIDE"
+
+[node name="CloseButton" type="Button" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/HBoxContainer" unique_id=1440653463]
+layout_mode = 2
+text = "X"
+
+[node name="Label" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer" unique_id=1878647639]
+layout_mode = 2
+text = "-------------------------"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer" unique_id=1316707699]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="GridContainer" type="GridContainer" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer" unique_id=719880451]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="TextureRect" type="TextureRect" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=206704387]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("3_mbw5n")
+
+[node name="Label" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=315198594]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Top Bun"
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=1261104526]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("4_r1h0m")
+
+[node name="Label2" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=499814622]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Cheese"
+vertical_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=609297936]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("5_hr7n8")
+
+[node name="Label3" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=112574566]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Lettuce"
+vertical_alignment = 1
+
+[node name="TextureRect4" type="TextureRect" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=1984553758]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("6_124uo")
+
+[node name="Label4" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=2051784088]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Patty"
+vertical_alignment = 1
+
+[node name="TextureRect5" type="TextureRect" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=2140494974]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("7_tmd5g")
+
+[node name="Label5" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=89735228]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Pickle"
+vertical_alignment = 1
+
+[node name="TextureRect6" type="TextureRect" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=1487192612]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("8_0sgig")
+
+[node name="Label6" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=271990464]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Ketchup"
+vertical_alignment = 1
+
+[node name="TextureRect7" type="TextureRect" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=668336497]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("9_ejerh")
+
+[node name="Label7" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=2009211302]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Mustard"
+vertical_alignment = 1
+
+[node name="TextureRect8" type="TextureRect" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=1677715580]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("10_mckss")
+
+[node name="Label8" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=1666966229]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Mayonaise"
+vertical_alignment = 1
+
+[node name="TextureRect9" type="TextureRect" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=1444899519]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("11_e3ela")
+
+[node name="Label9" type="Label" parent="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/MarginContainer/GridContainer" unique_id=1178733606]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Bottom Bun"
+vertical_alignment = 1
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/InfoButton" to="." method="_on_info_button_pressed"]
+[connection signal="gui_input" from="OrderGuide/ColorRect" to="." method="_on_color_rect_gui_input"]
+[connection signal="pressed" from="OrderGuide/ColorRect/OrderGuidePanel/VBoxContainer/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]

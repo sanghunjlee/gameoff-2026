@@ -36,6 +36,8 @@ func _ready() -> void:
     assemble.connect(_on_assemble)
     patience_timer.timeout.connect(_on_patience_timer_run_out)
     Global.score_updated.connect(_on_score_updated)
+    Global.game_paused.connect(_on_game_paused)
+    Global.game_resumed.connect(_on_game_resumed)
 
     buns_list.visible = false
     condiments_list.visible = false
@@ -46,8 +48,9 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-    minutes_label.text = "%02d" % int(patience_timer.time_left / 60)
-    seconds_label.text = "%02d" % (int(patience_timer.time_left) % 60)
+    if !Global.is_paused:
+        minutes_label.text = "%02d" % int(patience_timer.time_left / 60)
+        seconds_label.text = "%02d" % (int(patience_timer.time_left) % 60)
     # patience_label.text = "Time Left: %.1d" %patience_timer.time_left 
 
 
@@ -258,13 +261,15 @@ func change_cursor_to_item(item: String) -> void:
             print('No matching item found.')
 
 
-# Function to handle game over
+# Functions to handle game state changes
+
+func _on_game_resumed() -> void:
+    if patience_timer.paused:
+        patience_timer.paused = false
+
+func _on_game_paused() -> void:
+    if !patience_timer.paused:
+        patience_timer.paused = true
+
 func game_over() -> void:
     Global.change_scene(Global.GAMEOVER_SCENE)
-
-
-func _on_order_sheet_gui_input(event: InputEvent):
-    if event is InputEventMouseButton and \
-    event.button_index == MouseButton.MOUSE_BUTTON_LEFT and \
-    !event.double_click and event.pressed:
-        print("yo")
