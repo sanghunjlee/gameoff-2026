@@ -12,7 +12,8 @@ var current_order: Array = []
 var active_ingredient: int = 1
 
 @onready var buns_list: CanvasItem = %BunList
-@onready var condiments_list: CanvasItem = %CondimentsList
+@onready var condiments_popup: PanelContainer = %CondimentsPopup
+@onready var condiments_list: ItemList = %CondimentsList
 @onready var zombie: TextureRect = %Zombie
 @onready var zombie_dialogue: Label = %ZombieDialogue
 @onready var order_label: Label = %OrderLabel
@@ -49,7 +50,7 @@ func _ready() -> void:
     Global.game_resumed.connect(_on_game_resumed)
 
     buns_list.visible = false
-    condiments_list.visible = false
+    condiments_popup.visible = false
     order_label.visible = false
     if Global.completed_tutroial:
         Global.new_customer.emit()
@@ -149,30 +150,30 @@ func _on_order_completed(order: Array) -> void:
 # Toggle the list of selectable bun items upon clicking the buns
 func _on_buns_button_pressed() -> void:
     buns_list.visible = not buns_list.visible
-    condiments_list.visible = false
+    condiments_popup.visible = false
 
 func _on_pickle_button_pressed() -> void:
     pick_up_item.emit("pickle")
-    condiments_list.visible = false
+    condiments_popup.visible = false
     buns_list.visible = false
 
 func _on_patty_button_pressed() -> void:
     pick_up_item.emit("patty")
-    condiments_list.visible = false
+    condiments_popup.visible = false
     buns_list.visible = false
 
 func _on_lettuce_button_pressed() -> void:
     pick_up_item.emit("lettuce")
-    condiments_list.visible = false
+    condiments_popup.visible = false
     buns_list.visible = false
 
 func _on_cheese_button_pressed() -> void:
     pick_up_item.emit("cheese")
-    condiments_list.visible = false
+    condiments_popup.visible = false
     buns_list.visible = false
 
 func _on_condiments_button_pressed() -> void:
-    condiments_list.visible = not condiments_list.visible
+    condiments_popup.visible = not condiments_popup.visible
     buns_list.visible = false
 
 # Functions to handle selection of items from a possible list of ingredients
@@ -183,9 +184,21 @@ func _on_bun_list_item_clicked(index: int, at_position: Vector2, mouse_button_in
     buns_list.visible = false
 
 func _on_condiments_list_item_clicked(index: int, at_position: Vector2, mouse_button_index: int) -> void:
-    var selection: String = condiments_list.get_item_text(index)
-    pick_up_item.emit(selection)
-    condiments_list.visible = false
+    var selection: String = ""
+    match index:
+        0: selection = "ketchup"
+        1: selection = "mustard"
+        2: selection = "mayo"
+    
+    if selection == "":
+        # Shouldn't happen. something went wrong
+        print_debug("Selection is empty. Shouldn't happen..")
+    else:
+        pick_up_item.emit(selection)
+    
+    condiments_popup.visible = false
+    # reset selection
+    condiments_list.deselect_all()
 
 
 # Functions to handle burger assembly and display

@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://cu3oh8j6h3wbc" path="res://game/assets/assembly-station/box-open.png" id="25_wuya7"]
 [ext_resource type="Texture2D" uid="uid://5wnudbl7dmwv" path="res://game/assets/assembly-station/box-closed.png" id="26_b35pm"]
 [ext_resource type="PackedScene" uid="uid://d1rybmi505qnn" path="res://game/scenes/tutorial.tscn" id="26_po0j3"]
+[ext_resource type="Theme" uid="uid://cjn4kvs0jg24o" path="res://game/assets/ui-theme/main_theme.tres" id="27_it4cv"]
 [ext_resource type="Texture2D" uid="uid://hliphncbe0lc" path="res://game/assets/assembly-station/box-hover.png" id="27_up76o"]
 [ext_resource type="PackedScene" uid="uid://bpcothx26bjxd" path="res://game/scenes/order_sheet.tscn" id="31_2k0y4"]
 [ext_resource type="AudioStream" uid="uid://7hqo8ms5iusi" path="res://game/assets/sfx/project46.ogg" id="32_gb62m"]
@@ -332,23 +333,25 @@ texture_pressed = ExtResource("19_4y8en")
 texture_hover = ExtResource("19_4y8en")
 texture_focused = ExtResource("19_4y8en")
 
-[node name="CondimentsList" type="ItemList" parent="AssemblyStationContainer/TextureRect/CondimentsButton" unique_id=1364432087]
+[node name="CondimentsPopup" type="PanelContainer" parent="AssemblyStationContainer/TextureRect/CondimentsButton" unique_id=1089729601]
 unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.192
-anchor_bottom = 0.192
-offset_left = 17.0
-offset_top = -99.423996
-offset_right = 129.0
-offset_bottom = -10.424
+layout_mode = 0
+offset_left = -22.0
+offset_top = -39.0
+offset_right = 94.0
+offset_bottom = 32.0
+theme = ExtResource("27_it4cv")
+
+[node name="CondimentsList" type="ItemList" parent="AssemblyStationContainer/TextureRect/CondimentsButton/CondimentsPopup" unique_id=1364432087]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+auto_width = true
+auto_height = true
 item_count = 3
-item_0/text = "ketchup"
 item_0/icon = ExtResource("12_r75lq")
-item_1/text = "mustard"
 item_1/icon = ExtResource("13_cxktm")
-item_2/text = "mayo"
 item_2/icon = ExtResource("14_aju45")
 
 [node name="WrapButton" type="Button" parent="AssemblyStationContainer" unique_id=1692138468]
@@ -487,7 +490,7 @@ mouse_filter = 2
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/PattyButton" to="." method="_on_patty_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/PickleButton" to="." method="_on_pickle_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/CondimentsButton" to="." method="_on_condiments_button_pressed"]
-[connection signal="item_clicked" from="AssemblyStationContainer/TextureRect/CondimentsButton/CondimentsList" to="." method="_on_condiments_list_item_clicked"]
+[connection signal="item_clicked" from="AssemblyStationContainer/TextureRect/CondimentsButton/CondimentsPopup/CondimentsList" to="." method="_on_condiments_list_item_clicked"]
 [connection signal="pressed" from="AssemblyStationContainer/WrapButton" to="." method="_on_wrap_button_pressed"]
 [connection signal="pressed" from="DoneButton" to="." method="_on_done_button_pressed"]
 [connection signal="pressed" from="GenerateOrderButton" to="." method="_on_generate_order_button_pressed"]
