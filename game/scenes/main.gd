@@ -4,6 +4,7 @@ signal pick_up_item(item)
 # signal new_customer
 signal order_completed(order)
 signal assemble(item)
+signal dialogue_finished
 
 var held_item: String = ""
 var burger_items: Array = []
@@ -52,10 +53,8 @@ func _ready() -> void:
     order_label.visible = false
     if Global.completed_tutroial:
         Global.new_customer.emit()
-
-    do_zombie_dialogue("Foood! Or you will be food.")
-
-
+        
+        
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
     if !Global.is_paused:
@@ -307,3 +306,4 @@ func _on_dialogue_timer_timeout() -> void:
     var tween = create_tween()
     tween.tween_property(zombie_dialogue, "modulate:a", 0.0, 1.0)
     await tween.finished
+    emit_signal("dialogue_finished")
