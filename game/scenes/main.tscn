@@ -5,15 +5,14 @@
 [ext_resource type="AudioStream" uid="uid://d2emf4etiwy1c" path="res://game/assets/sfx/growl_1.wav" id="2_l2mdx"]
 [ext_resource type="Texture2D" uid="uid://bl8lefc54d75i" path="res://game/assets/assembly-station/bg.png" id="2_up76o"]
 [ext_resource type="AudioStream" uid="uid://nu63rver2wgs" path="res://game/assets/sfx/growl_2.wav" id="3_it4cv"]
-[ext_resource type="Texture2D" uid="uid://dih23hiaesqhb" path="res://game/assets/assembly-station/timer.png" id="4_2k0y4"]
 [ext_resource type="Texture2D" uid="uid://1ao6upgncjc2" path="res://game/assets/assembly-station/assembly-table.png" id="4_ejk4j"]
-[ext_resource type="FontFile" uid="uid://c1wrmj6gk8qxn" path="res://game/assets/pixel-font/LCDBlock.ttf" id="4_gb62m"]
 [ext_resource type="Texture2D" uid="uid://b6l8yehfh0lrs" path="res://game/assets/assembly-station/trashbin.png" id="4_l3qal"]
 [ext_resource type="AudioStream" uid="uid://dil04v7yfxc2b" path="res://game/assets/sfx/chewing.wav" id="4_s00s3"]
 [ext_resource type="Texture2D" uid="uid://d2o32ek5u8584" path="res://game/assets/assembly-station/buns.png" id="5_l3qal"]
 [ext_resource type="Texture2D" uid="uid://s6f4p6hkq5mw" path="res://game/assets/assembly-station/trashbin-hl.png" id="5_po0j3"]
 [ext_resource type="Texture2D" uid="uid://cd086d6sb4kf3" path="res://game/assets/assembly-station/cheese.png" id="7_12hk3"]
 [ext_resource type="Texture2D" uid="uid://568fdjk4ulla" path="res://game/assets/burger-drawings/bun-top.png" id="7_aju45"]
+[ext_resource type="PackedScene" uid="uid://dvdyvdvcjxt8s" path="res://game/scenes/timer_clock.tscn" id="7_l2mdx"]
 [ext_resource type="Texture2D" uid="uid://b2j6itl1qt1qb" path="res://game/assets/assembly-station/buns-hl.png" id="7_vief3"]
 [ext_resource type="Texture2D" uid="uid://daslowtee3f08" path="res://game/assets/assembly-station/lettuce.png" id="8_3v7cf"]
 [ext_resource type="Texture2D" uid="uid://d02ss46fvbo0j" path="res://game/assets/burger-drawings/bun-bottom.png" id="8_q1x0e"]
@@ -75,16 +74,6 @@ _data = {
 &"new_animation": SubResource("Animation_it4cv")
 }
 
-[sub_resource type="Theme" id="Theme_gb62m"]
-default_font = ExtResource("4_gb62m")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v5vfr"]
-texture = ExtResource("4_2k0y4")
-texture_margin_left = 8.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
-
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l3vl3"]
 load_path = "res://.godot/imported/trashbin-hl.png-833b6e792b5b2ad19dd77ab719e4a51e.ctex"
 
@@ -137,82 +126,13 @@ texture = ExtResource("2_6mtf4")
 expand_mode = 3
 stretch_mode = 4
 
-[node name="Timer" type="PanelContainer" parent="Background" unique_id=450066869]
+[node name="TimerClock" parent="Background" unique_id=2033738010 instance=ExtResource("7_l2mdx")]
+unique_name_in_owner = true
 layout_mode = 0
-offset_left = 526.0
-offset_top = 6.0
-offset_right = 633.0
-offset_bottom = 61.0
-theme = SubResource("Theme_gb62m")
-theme_override_styles/panel = SubResource("StyleBoxTexture_v5vfr")
-
-[node name="PatienceLabel" type="Label" parent="Background/Timer" unique_id=1102615332]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-text = "Patience:"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Background/Timer" unique_id=285829482]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Background/Timer/HBoxContainer" unique_id=1981470212]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/margin_left = 2
-theme_override_constants/margin_top = -8
-theme_override_constants/margin_bottom = -8
-
-[node name="MinsLabel" type="Label" parent="Background/Timer/HBoxContainer/MarginContainer" unique_id=1692323709]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 64
-text = "00"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Background/Timer/HBoxContainer" unique_id=1449328]
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Background/Timer/HBoxContainer/VBoxContainer" unique_id=199389268]
-layout_mode = 2
-theme_override_constants/margin_left = 2
-theme_override_constants/margin_top = -8
-theme_override_constants/margin_bottom = -8
-
-[node name="SecsLabel" type="Label" parent="Background/Timer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=300190079]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 46
-text = "00"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MarginContainer2" type="MarginContainer" parent="Background/Timer/HBoxContainer/VBoxContainer" unique_id=698256183]
-layout_mode = 2
-theme_override_constants/margin_top = -2
-theme_override_constants/margin_bottom = -2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Background/Timer/HBoxContainer/VBoxContainer/MarginContainer2" unique_id=1369979042]
-custom_minimum_size = Vector2(37, 0)
-layout_mode = 2
-size_flags_vertical = 8
-
-[node name="Label" type="Label" parent="Background/Timer/HBoxContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=2000638019]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-text = "M"
-vertical_alignment = 2
-
-[node name="Label2" type="Label" parent="Background/Timer/HBoxContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=1385898098]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-text = "S"
-horizontal_alignment = 2
-vertical_alignment = 2
+offset_left = 517.0
+offset_top = 12.0
+offset_right = 624.0
+offset_bottom = 67.0
 
 [node name="OrderSheet" parent="." unique_id=900388759 instance=ExtResource("31_2k0y4")]
 layout_mode = 0

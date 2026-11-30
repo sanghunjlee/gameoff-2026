@@ -19,9 +19,7 @@ var active_ingredient: int = 1
 @onready var zombie_dialogue: Label = %ZombieDialogue
 @onready var order_label: Label = %OrderLabel
 @onready var score_label: Label = %ScoreLabel
-@onready var patience_label: Label = %PatienceLabel
-@onready var minutes_label: Label = %MinsLabel
-@onready var seconds_label: Label = %SecsLabel
+@onready var timer_clock: TimerClock = %TimerClock
 @onready var patience_timer: Timer = %PatienceTimer
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var audio_player_sfx: AudioStreamPlayer = %AudioStreamPlayerSFX
@@ -60,9 +58,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
     if !Global.is_paused:
-        minutes_label.text = "%02d" % int(patience_timer.time_left / 60)
-        seconds_label.text = "%02d" % (int(patience_timer.time_left) % 60)
-    # patience_label.text = "Time Left: %.1d" %patience_timer.time_left 
+        timer_clock.time_left = patience_timer.time_left
 
 
 # Functions to handle game events such as item pickup and new customers
@@ -267,6 +263,8 @@ func update_patience_timer() -> void:
 func _on_patience_timer_run_out() -> void:
     patience_timer.stop()
     do_zombie_dialogue("Game over!")
+    # give some time to mourn
+    await get_tree().create_timer(0.8).timeout
     game_over()
 
 func _on_score_updated() -> void:

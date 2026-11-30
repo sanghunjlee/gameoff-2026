@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://dvdyvdvcjxt8s"]
+
+[ext_resource type="FontFile" uid="uid://c1wrmj6gk8qxn" path="res://game/assets/pixel-font/LCDBlock.ttf" id="1_h2k6g"]
+[ext_resource type="Texture2D" uid="uid://dih23hiaesqhb" path="res://game/assets/assembly-station/timer.png" id="2_tlg6r"]
+[ext_resource type="Script" uid="uid://bjjbfskcj1ryt" path="res://game/scenes/timer_clock.gd" id="3_gyt8b"]
+[ext_resource type="Texture2D" uid="uid://dumoybx4xnlyn" path="res://game/assets/assembly-station/timer-red.png" id="4_m6nss"]
+
+[sub_resource type="Theme" id="Theme_gb62m"]
+default_font = ExtResource("1_h2k6g")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v5vfr"]
+texture = ExtResource("2_tlg6r")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="Animation" id="Animation_gyt8b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_styles/panel")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("StyleBoxTexture_v5vfr")]
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8wivg"]
+texture = ExtResource("2_tlg6r")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vbh0r"]
+texture = ExtResource("4_m6nss")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="Animation" id="Animation_m6nss"]
+resource_name = "new_animation"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_styles/panel")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("StyleBoxTexture_8wivg"), SubResource("StyleBoxTexture_vbh0r")]
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m6nss"]
+texture = ExtResource("4_m6nss")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="Animation" id="Animation_8wivg"]
+resource_name = "done"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:theme_override_styles/panel")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("StyleBoxTexture_m6nss")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8wivg"]
+_data = {
+&"RESET": SubResource("Animation_gyt8b"),
+&"alert": SubResource("Animation_m6nss"),
+&"done": SubResource("Animation_8wivg")
+}
+
+[node name="TimerClock" type="PanelContainer" unique_id=2033738010]
+offset_right = 107.0
+offset_bottom = 55.0
+theme = SubResource("Theme_gb62m")
+theme_override_styles/panel = SubResource("StyleBoxTexture_v5vfr")
+script = ExtResource("3_gyt8b")
+
+[node name="PatienceLabel" type="Label" parent="." unique_id=1388372048]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Patience:"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=711203666]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer" unique_id=2061809811]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_bottom = -8
+
+[node name="MinsLabel" type="Label" parent="HBoxContainer/MarginContainer" unique_id=1816034401]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 64
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1312533856]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1834989753]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = -8
+theme_override_constants/margin_bottom = -8
+
+[node name="SecsLabel" type="Label" parent="HBoxContainer/VBoxContainer/MarginContainer" unique_id=1193702074]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 46
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="HBoxContainer/VBoxContainer" unique_id=1528777264]
+layout_mode = 2
+theme_override_constants/margin_top = -2
+theme_override_constants/margin_bottom = -2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MarginContainer2" unique_id=1300351373]
+custom_minimum_size = Vector2(37, 0)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=1756140261]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "M"
+vertical_alignment = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer/VBoxContainer/MarginContainer2/HBoxContainer" unique_id=1712482987]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "S"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=609499428]
+libraries/ = SubResource("AnimationLibrary_8wivg")
