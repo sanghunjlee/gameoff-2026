@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://hliphncbe0lc" path="res://game/assets/assembly-station/box-hover.png" id="27_up76o"]
 [ext_resource type="PackedScene" uid="uid://bpcothx26bjxd" path="res://game/scenes/order_sheet.tscn" id="31_2k0y4"]
 [ext_resource type="AudioStream" uid="uid://7hqo8ms5iusi" path="res://game/assets/project46.ogg" id="32_gb62m"]
+[ext_resource type="PackedScene" uid="uid://d1rybmi505qnn" path="res://game/scenes/tutorial.tscn" id="26_po0j3"]
 
 [sub_resource type="Animation" id="Animation_l2mdx"]
 length = 0.001
@@ -445,6 +446,16 @@ unique_name_in_owner = true
 stream = ExtResource("32_gb62m")
 volume_db = -18.049
 autoplay = true
+
+[node name="Tutorial" parent="." unique_id=745132680 instance=ExtResource("26_po0j3")]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 147.0
+offset_top = 17.0
+offset_right = 187.0
+offset_bottom = 57.0
+mouse_filter = 2
 
 [connection signal="pressed" from="AssemblyStationContainer/TrashButton" to="." method="_on_trash_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/BunsButton" to="." method="_on_buns_button_pressed"]
