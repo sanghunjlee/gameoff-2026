@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b41glalvr8jch" path="res://game/assets/title-scene/title screen - bg.png" id="2_duxww"]
 [ext_resource type="Texture2D" uid="uid://bjxje3nyu3au2" path="res://game/assets/title-scene/title screen - title.png" id="3_cpvhj"]
 [ext_resource type="Texture2D" uid="uid://cweu4spravmdg" path="res://game/assets/title-scene/title screen - bg 2.png" id="4_66i2o"]
+[ext_resource type="Theme" uid="uid://cjn4kvs0jg24o" path="res://game/assets/ui-theme/main_theme.tres" id="4_duxww"]
 
 [sub_resource type="Animation" id="Animation_dtg7r"]
 length = 0.001
@@ -197,10 +198,12 @@ theme_override_constants/margin_bottom = 40
 
 [node name="MenuContainer" type="PanelContainer" parent="MarginContainer2" unique_id=591545379]
 modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0.8627451)
 layout_mode = 2
 size_flags_vertical = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 20)
+theme = ExtResource("4_duxww")
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/MenuContainer" unique_id=246440274]
 layout_mode = 2
@@ -212,20 +215,39 @@ theme_override_constants/margin_bottom = 8
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/MenuContainer/MarginContainer" unique_id=1919863817]
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_constants/separation = 4
+theme_override_constants/separation = 1
 
-[node name="StartButton" type="Button" parent="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer" unique_id=1091352230]
+[node name="ServerLabel" type="Label" parent="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer" unique_id=1893049957]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Server: HENRY"
+
+[node name="--------" type="Label" parent="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer" unique_id=2142288308]
+layout_mode = 2
+text = "-------------------------"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer" unique_id=835487763]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=1371059330]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1091352230]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Start"
+alignment = 0
 
-[node name="QuitButton" type="Button" parent="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer" unique_id=1201000955]
+[node name="QuitButton" type="Button" parent="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1201000955]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Quit"
+alignment = 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1665446687]
 libraries/ = SubResource("AnimationLibrary_dtg7r")
 
-[connection signal="pressed" from="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MarginContainer2/MenuContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
