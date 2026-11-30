@@ -2,15 +2,15 @@ extends VBoxContainer
 
 # Stores the path for image assets for each burger ingredient
 
-var top_bun_path: String = 'res://game/assets/burger-drawings/bun-top.png'
-var bottom_bun_path: String = 'res://game/assets/burger-drawings/bun-bottom.png'
-var cheese_path: String = 'res://game/assets/burger-drawings/chhees.png'
-var lettuce_path: String = 'res://game/assets/burger-drawings/lettuce (2).png'
-var patty_path: String = 'res://game/assets/burger-drawings/patty.png'
-var pickles_path: String = 'res://game/assets/burger-drawings/pickles.png'
-var mayo_path: String = 'res://game/assets/burger-drawings/maayo.png'
-var mustard_path: String = 'res://game/assets/burger-drawings/mustard.png'
-var ketchup_path: String = 'res://game/assets/burger-drawings/ketchup.png'
+const  TOP_BUN_PATH: String = 'res://game/assets/burger-drawings/bun-top.png'
+const BOTTOM_BUN_PATH: String = 'res://game/assets/burger-drawings/bun-bottom.png'
+const CHEESE_PATH: String = 'res://game/assets/burger-drawings/chhees.png'
+const LETTUCE_PATH: String = 'res://game/assets/burger-drawings/lettuce (2).png'
+const PATTY_PATH: String = 'res://game/assets/burger-drawings/patty.png'
+const PICKLES_PATH: String = 'res://game/assets/burger-drawings/pickles.png'
+const MAYO_PATH: String = 'res://game/assets/burger-drawings/maayo.png'
+const MUSTARD_PATH: String = 'res://game/assets/burger-drawings/mustard.png'
+const KETCHUP_PATH: String = 'res://game/assets/burger-drawings/ketchup.png'
 
 @onready var ingredient_one: TextureRect = %Ingredient1
 @onready var ingredient_two: TextureRect = %Ingredient2
@@ -82,23 +82,23 @@ func _on_order_generated() -> void:
 func choose_path(item: String) -> String:
     match item:
         'top_bun':
-            return top_bun_path
+            return TOP_BUN_PATH
         'bottom_bun':
-            return bottom_bun_path
+            return BOTTOM_BUN_PATH
         'pickle':
-            return pickles_path
+            return PICKLES_PATH
         'patty':
-            return patty_path
+            return PATTY_PATH
         'lettuce':
-            return lettuce_path
+            return LETTUCE_PATH
         'cheese':
-            return cheese_path
+            return CHEESE_PATH
         'mayo':
-            return mayo_path
+            return MAYO_PATH
         'mustard':
-            return mustard_path
+            return MUSTARD_PATH
         'ketchup':
-            return ketchup_path
+            return KETCHUP_PATH
         _:
             return ''
             print('No matching path found.')

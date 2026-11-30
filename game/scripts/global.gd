@@ -7,6 +7,15 @@ const TITLE_SCENE: StringName = &"uid://buygd0g5uuhvw"
 const MAIN_SCENE: StringName = &"uid://bdhposm1k8t6u"
 const GAMEOVER_SCENE: StringName = &"uid://dk7rnnaia45av"
 
+var TOP_BUN_PATH: String = 'res://game/assets/burger-drawings/bun-top.png'
+var BOTTOM_BUN_PATH: String = 'res://game/assets/burger-drawings/bun-bottom.png'
+var CHEESE_PATH: String = 'res://game/assets/burger-drawings/chhees.png'
+var LETTUCE_PATH: String = 'res://game/assets/burger-drawings/lettuce (2).png'
+var PATTY_PATH: String = 'res://game/assets/burger-drawings/patty.png'
+var PICKLES_PATH: String = 'res://game/assets/burger-drawings/pickles.png'
+var MAYO_PATH: String = 'res://game/assets/burger-drawings/maayo.png'
+var MUSTARD_PATH: String = 'res://game/assets/burger-drawings/mustard.png'
+var KETCHUP_PATH: String = 'res://game/assets/burger-drawings/ketchup.png'
 
 var default_patience: int = 30.0
 

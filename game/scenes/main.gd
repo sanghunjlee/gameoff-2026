@@ -8,7 +8,6 @@ signal assemble(item)
 var held_item: String = ""
 var burger_items: Array = []
 var current_order: Array = []
-var selected_item: String = ""
 var active_ingredient: int = 1
 
 @onready var buns_list: CanvasItem = %BunList
@@ -55,6 +54,8 @@ func _on_pick_up_item(item: String) -> void:
     held_item = item
     print("Picked up item: %s" % held_item)
     # ingredient.show_ingredient(held_item)
+    change_cursor_to_item(held_item)
+        
 
 # Currently in used
 func _on_new_customer() -> void:
@@ -76,7 +77,8 @@ func _on_wrap_button_pressed() -> void:
     active_ingredient = active_ingredient + 1
     burger_items.push_front(held_item)
     print("Adding %s to burger" % held_item)
-    # held_item = ""
+    held_item = ""
+    Input.set_custom_mouse_cursor(load(''))
 
 # Called when the burger is completed by pressing the done button
 func _on_done_button_pressed() -> void:
@@ -94,9 +96,14 @@ func _on_done_button_pressed() -> void:
 
 # Called when the burger is thrown in the trash
 func _on_trash_button_pressed() -> void:
-    print("Discarded burger: ", burger_items)
-    burger_items.clear()
-    discard_burger()
+    if held_item != '':
+        held_item = ''
+        Input.set_custom_mouse_cursor(load(''))
+        print('Trashed ite,: ', held_item)
+    else:
+        print("Discarded burger: ", burger_items)
+        burger_items.clear()
+        discard_burger()
 
 
 # Functions to handle customer orders
@@ -144,13 +151,13 @@ func _on_condiments_button_pressed() -> void:
 # Functions to handle selection of items from a possible list of ingredients
 
 func _on_bun_list_item_clicked(index: int, at_position: Vector2, mouse_button_index: int) -> void:
-    selected_item = buns_list.get_item_text(index)
-    pick_up_item.emit(selected_item)
+    var selection: String = buns_list.get_item_text(index)
+    pick_up_item.emit(selection)
     buns_list.visible = false
 
 func _on_condiments_list_item_clicked(index: int, at_position: Vector2, mouse_button_index: int) -> void:
-    selected_item = condiments_list.get_item_text(index)
-    pick_up_item.emit(selected_item)
+    var selection: String = condiments_list.get_item_text(index)
+    pick_up_item.emit(selection)
     condiments_list.visible = false
 
 
@@ -213,6 +220,30 @@ func _on_generate_order_button_pressed() -> void:
     # print("Current Time Left: ", patience_timer.get_time_left())
     # new_customer.emit()
     Global.new_order.emit()
+
+func change_cursor_to_item(item: String) -> void:
+    match item:
+        'top_bun':
+            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/bun-top.png'))
+        'bottom_bun':
+            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/bun-bottom.png'))
+        'pickle':
+            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/pickles.png'))
+        'patty':
+            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/patty.png'))
+        'lettuce':
+            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/lettuce.png'))
+        'cheese':
+            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/cheese.png'))
+        'mayo':
+            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/mayo.png'))
+        'mustard':
+            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/mustard.png'))
+        'ketchup':
+            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/ketchup.png'))
+        _:
+            Input.set_custom_mouse_cursor(load(''))
+            print('No matching item found.')
 
 
 # Function to handle game over
