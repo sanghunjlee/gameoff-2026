@@ -41,6 +41,7 @@ texture_margin_left = 8.0
 texture_margin_top = 8.0
 texture_margin_right = 8.0
 texture_margin_bottom = 8.0
+[ext_resource type="PackedScene" uid="uid://d1rybmi505qnn" path="res://game/scenes/tutorial.tscn" id="26_po0j3"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l3vl3"]
 load_path = "res://.godot/imported/trashbin-hl.png-833b6e792b5b2ad19dd77ab719e4a51e.ctex"
@@ -398,6 +399,16 @@ text = "Order:"
 
 [node name="PatienceTimer" type="Timer" parent="." unique_id=1125396419]
 unique_name_in_owner = true
+
+[node name="Tutorial" parent="." unique_id=745132680 instance=ExtResource("26_po0j3")]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 147.0
+offset_top = 17.0
+offset_right = 187.0
+offset_bottom = 57.0
+mouse_filter = 2
 
 [connection signal="pressed" from="AssemblyStationContainer/TrashButton" to="." method="_on_trash_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/BunsButton" to="." method="_on_buns_button_pressed"]

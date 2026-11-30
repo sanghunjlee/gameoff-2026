@@ -4,22 +4,24 @@ signal score_updated
 signal new_order
 signal game_paused
 signal game_resumed
+signal new_customer
 
 const TITLE_SCENE: StringName = &"uid://buygd0g5uuhvw"
 const MAIN_SCENE: StringName = &"uid://bdhposm1k8t6u"
 const GAMEOVER_SCENE: StringName = &"uid://dk7rnnaia45av"
 
-var TOP_BUN_PATH: String = 'res://game/assets/burger-drawings/bun-top.png'
-var BOTTOM_BUN_PATH: String = 'res://game/assets/burger-drawings/bun-bottom.png'
-var CHEESE_PATH: String = 'res://game/assets/burger-drawings/chhees.png'
-var LETTUCE_PATH: String = 'res://game/assets/burger-drawings/lettuce (2).png'
-var PATTY_PATH: String = 'res://game/assets/burger-drawings/patty.png'
-var PICKLES_PATH: String = 'res://game/assets/burger-drawings/pickles.png'
-var MAYO_PATH: String = 'res://game/assets/burger-drawings/maayo.png'
-var MUSTARD_PATH: String = 'res://game/assets/burger-drawings/mustard.png'
-var KETCHUP_PATH: String = 'res://game/assets/burger-drawings/ketchup.png'
+const TOP_BUN_PATH: String = 'res://game/assets/burger-ingredients/bun-top.png'
+const BOTTOM_BUN_PATH: String = 'res://game/assets/burger-ingredients/bun-bottom.png'
+const CHEESE_PATH: String = 'res://game/assets/burger-ingredients/cheese.png'
+const LETTUCE_PATH: String = 'res://game/assets/burger-ingredients/lettuce.png'
+const PATTY_PATH: String = 'res://game/assets/burger-ingredients/patty.png'
+const PICKLES_PATH: String = 'res://game/assets/burger-ingredients/pickles.png'
+const MAYO_PATH: String = 'res://game/assets/burger-ingredients/mayo.png'
+const MUSTARD_PATH: String = 'res://game/assets/burger-ingredients/mustard.png'
+const KETCHUP_PATH: String = 'res://game/assets/burger-ingredients/ketchup.png'
 
 var default_patience: int = 30.0
+var completed_tutroial = false
 
 var score: int = 0
 var patience: float = 0.0
@@ -58,6 +60,7 @@ func reset_game() -> void:
     order_completed = 0
     current_order = []
     reset_patience()
+    Input.set_custom_mouse_cursor(load(''))
 
 func pause_game() -> void:
     is_paused = true
