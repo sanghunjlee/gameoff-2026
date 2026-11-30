@@ -20,6 +20,8 @@ var active_ingredient: int = 1
 @onready var minutes_label: Label = %MinsLabel
 @onready var seconds_label: Label = %SecsLabel
 @onready var patience_timer: Timer = %PatienceTimer
+@onready var animation_player: AnimationPlayer = %AnimationPlayer
+
 
 @onready var ingredient_one: Node = %BurgerItemOne
 @onready var ingredient_two: Node = %BurgerItemTwo
@@ -42,7 +44,7 @@ func _ready() -> void:
     buns_list.visible = false
     condiments_list.visible = false
     order_label.visible = false
-    new_customer.emit() 
+    new_customer.emit()
 
     zombie_dialogue.text = "Foood! Or you will be food."
 
@@ -73,6 +75,11 @@ func _on_new_customer() -> void:
     reset_patience_timer()
     patience_timer.start()
     Global.new_order.emit()
+
+    if animation_player.is_playing():
+        await animation_player.animation_finished
+    #move zombie from left to center
+    animation_player.play_section("new_animation", 0.0, 1.0)
 
 # Functions to handle burger assembly
 
@@ -118,10 +125,14 @@ func _on_trash_button_pressed() -> void:
 # Called when the order is completed successfully
 func _on_order_completed(order: Array) -> void:
     print("Order completed: ", order)
-    var points: int = order.size() * 10 
+    var points: int = order.size() * 10
     Global.add_score(points)
     Global.order_completed += 1
     print('Amount of orders completed: ', Global.order_completed)
+    
+    # move from center to left
+    animation_player.play_section("new_animation", 1.0, 3.0)
+    
     # Global.current_order = []
     new_customer.emit()
 
@@ -214,7 +225,7 @@ func update_patience_timer() -> void:
         pass
     elif Global.order_completed % 5 == 1:
         var amount: float = 5.0
-        if Global.patience <=10:
+        if Global.patience <= 10:
             amount = 2.0
         print('Gloabl patience decreased')
         Global.patience -= amount
