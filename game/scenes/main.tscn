@@ -32,6 +32,43 @@
 [ext_resource type="Texture2D" uid="uid://hliphncbe0lc" path="res://game/assets/assembly-station/box-hover.png" id="27_up76o"]
 [ext_resource type="PackedScene" uid="uid://bpcothx26bjxd" path="res://game/scenes/order_sheet.tscn" id="31_2k0y4"]
 
+[sub_resource type="Animation" id="Animation_l2mdx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(428, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_it4cv"]
+resource_name = "new_animation"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.96, 2.05),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(430, 42), Vector2(275, 7), Vector2(89, 22)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s00s3"]
+_data = {
+&"RESET": SubResource("Animation_l2mdx"),
+&"new_animation": SubResource("Animation_it4cv")
+}
+
 [sub_resource type="Theme" id="Theme_gb62m"]
 default_font = ExtResource("4_gb62m")
 
@@ -65,20 +102,24 @@ texture = ExtResource("2_up76o")
 unique_name_in_owner = true
 z_index = 5
 layout_mode = 0
-offset_left = 400.0
-offset_top = 73.0
-offset_right = 455.0
-offset_bottom = 96.0
+offset_left = 291.0
+offset_top = 152.0
+offset_right = 360.0
+offset_bottom = 175.0
 text = "Blargh."
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background" unique_id=1058004828]
+unique_name_in_owner = true
+root_node = NodePath("../Zombie")
+libraries/ = SubResource("AnimationLibrary_s00s3")
 
 [node name="Zombie" type="TextureRect" parent="Background" unique_id=591014906]
 unique_name_in_owner = true
 z_index = -1
 layout_mode = 0
-offset_left = 267.0
-offset_top = 6.0
-offset_right = 420.0
-offset_bottom = 210.0
+offset_left = 428.0
+offset_right = 581.00146
+offset_bottom = 203.99683
 texture = ExtResource("2_6mtf4")
 expand_mode = 3
 stretch_mode = 4
