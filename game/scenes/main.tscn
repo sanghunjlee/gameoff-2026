@@ -29,10 +29,10 @@
 [ext_resource type="PackedScene" uid="uid://sdb0wmbu0k0e" path="res://game/scenes/burger_assembly.tscn" id="19_8g3t5"]
 [ext_resource type="Texture2D" uid="uid://cu3oh8j6h3wbc" path="res://game/assets/assembly-station/box-open.png" id="25_wuya7"]
 [ext_resource type="Texture2D" uid="uid://5wnudbl7dmwv" path="res://game/assets/assembly-station/box-closed.png" id="26_b35pm"]
+[ext_resource type="PackedScene" uid="uid://d1rybmi505qnn" path="res://game/scenes/tutorial.tscn" id="26_po0j3"]
 [ext_resource type="Texture2D" uid="uid://hliphncbe0lc" path="res://game/assets/assembly-station/box-hover.png" id="27_up76o"]
 [ext_resource type="PackedScene" uid="uid://bpcothx26bjxd" path="res://game/scenes/order_sheet.tscn" id="31_2k0y4"]
 [ext_resource type="AudioStream" uid="uid://7hqo8ms5iusi" path="res://game/assets/project46.ogg" id="32_gb62m"]
-[ext_resource type="PackedScene" uid="uid://d1rybmi505qnn" path="res://game/scenes/tutorial.tscn" id="26_po0j3"]
 
 [sub_resource type="Animation" id="Animation_l2mdx"]
 length = 0.001
@@ -414,6 +414,7 @@ texture_hover = ExtResource("27_up76o")
 texture_focused = ExtResource("27_up76o")
 
 [node name="GenerateOrderButton" type="Button" parent="." unique_id=1911785388]
+visible = false
 layout_mode = 0
 offset_left = 145.0
 offset_top = 266.0
@@ -448,13 +449,17 @@ volume_db = -18.049
 autoplay = true
 
 [node name="Tutorial" parent="." unique_id=745132680 instance=ExtResource("26_po0j3")]
-visible = false
-z_index = 2
+z_index = 3
 layout_mode = 0
-offset_left = 147.0
-offset_top = 17.0
-offset_right = 187.0
-offset_bottom = 57.0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 641.0
+offset_bottom = 359.0
+grow_horizontal = 1
+grow_vertical = 1
 mouse_filter = 2
 
 [connection signal="pressed" from="AssemblyStationContainer/TrashButton" to="." method="_on_trash_button_pressed"]
