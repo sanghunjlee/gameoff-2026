@@ -43,6 +43,7 @@ func reset_patience() -> void:
 
 func reset_game() -> void:
     score = 0
+    order_completed = 0
     current_order = []
     reset_patience()
 
