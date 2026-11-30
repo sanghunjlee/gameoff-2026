@@ -130,7 +130,8 @@ func _on_trash_button_pressed() -> void:
 # Called when the order is completed successfully
 func _on_order_completed(order: Array) -> void:
     print("Order completed: ", order)
-    var points: int = order.size() * 10
+    var bonus_points: int = patience_timer.get_time_left()
+    var points: int = (order.size() * 10) + (bonus_points * 2)
     Global.add_score(points)
     Global.order_completed += 1
     print('Amount of orders completed: ', Global.order_completed)
