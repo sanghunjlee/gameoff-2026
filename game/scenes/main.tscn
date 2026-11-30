@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://1ao6upgncjc2" path="res://game/assets/assembly-station/assembly-table.png" id="4_ejk4j"]
 [ext_resource type="Texture2D" uid="uid://b6l8yehfh0lrs" path="res://game/assets/assembly-station/trashbin.png" id="4_l3qal"]
 [ext_resource type="Texture2D" uid="uid://d2o32ek5u8584" path="res://game/assets/assembly-station/buns.png" id="5_l3qal"]
+[ext_resource type="Texture2D" uid="uid://s6f4p6hkq5mw" path="res://game/assets/assembly-station/trashbin-hl.png" id="5_po0j3"]
 [ext_resource type="Texture2D" uid="uid://cd086d6sb4kf3" path="res://game/assets/assembly-station/cheese.png" id="7_12hk3"]
 [ext_resource type="Texture2D" uid="uid://568fdjk4ulla" path="res://game/assets/burger-drawings/bun-top.png" id="7_aju45"]
 [ext_resource type="Texture2D" uid="uid://b2j6itl1qt1qb" path="res://game/assets/assembly-station/buns-hl.png" id="7_vief3"]
@@ -25,6 +26,9 @@
 [ext_resource type="PackedScene" uid="uid://mljpvx1bcnrn" path="res://game/scenes/order.tscn" id="18_q1x0e"]
 [ext_resource type="Texture2D" uid="uid://duxqf7x5npyvg" path="res://game/assets/assembly-station/condiments-hl.png" id="19_4y8en"]
 [ext_resource type="PackedScene" uid="uid://sdb0wmbu0k0e" path="res://game/scenes/burger_assembly.tscn" id="19_8g3t5"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_l3vl3"]
+load_path = "res://.godot/imported/trashbin-hl.png-833b6e792b5b2ad19dd77ab719e4a51e.ctex"
 
 [node name="Main" type="Control" unique_id=1877319954]
 layout_mode = 3
@@ -79,15 +83,17 @@ texture = ExtResource("2_jbjdl")
 
 [node name="TrashContainer" type="MarginContainer" parent="." unique_id=58796317]
 layout_mode = 0
-offset_left = -3.0
-offset_top = 155.0
-offset_right = 153.0
-offset_bottom = 301.0
+offset_left = -1.0
+offset_top = 158.0
+offset_right = 155.0
+offset_bottom = 304.0
 
-[node name="TrashButton" type="Button" parent="TrashContainer" unique_id=1367371791]
+[node name="TrashButton" type="TextureButton" parent="TrashContainer" unique_id=987945069]
 layout_mode = 2
-icon = ExtResource("4_l3qal")
-flat = true
+texture_normal = ExtResource("4_l3qal")
+texture_pressed = ExtResource("5_po0j3")
+texture_hover = ExtResource("5_po0j3")
+texture_focused = SubResource("CompressedTexture2D_l3vl3")
 
 [node name="AssemblyStationContainer" type="MarginContainer" parent="." unique_id=2100624299]
 layout_mode = 0
@@ -95,9 +101,11 @@ offset_left = 96.0
 offset_top = 105.0
 offset_right = 640.0
 offset_bottom = 297.0
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="AssemblyStationContainer" unique_id=1319677977]
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("4_ejk4j")
 
 [node name="BunsButton" type="TextureButton" parent="AssemblyStationContainer/TextureRect" unique_id=509369862]
