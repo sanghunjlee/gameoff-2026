@@ -303,6 +303,7 @@ func do_zombie_dialogue(dialogue: String) -> void:
     dialogue_timer.start()
 
 func _on_dialogue_timer_timeout() -> void:
+    dialogue_timer.stop()
     var tween = create_tween()
     tween.tween_property(zombie_dialogue, "modulate:a", 0.0, 1.0)
     await tween.finished
