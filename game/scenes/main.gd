@@ -53,8 +53,8 @@ func _ready() -> void:
     order_label.visible = false
     if Global.completed_tutroial:
         Global.new_customer.emit()
-        
-        
+        zombie_dialogue.text = "Foood! Or you will be food."
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
     if !Global.is_paused:
