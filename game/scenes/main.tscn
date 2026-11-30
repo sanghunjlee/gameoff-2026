@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://5wnudbl7dmwv" path="res://game/assets/assembly-station/box-closed.png" id="26_b35pm"]
 [ext_resource type="Texture2D" uid="uid://hliphncbe0lc" path="res://game/assets/assembly-station/box-hover.png" id="27_up76o"]
 [ext_resource type="PackedScene" uid="uid://bpcothx26bjxd" path="res://game/scenes/order_sheet.tscn" id="31_2k0y4"]
+[ext_resource type="AudioStream" uid="uid://7hqo8ms5iusi" path="res://game/assets/project46.ogg" id="32_gb62m"]
 
 [sub_resource type="Animation" id="Animation_l2mdx"]
 length = 0.001
@@ -439,6 +440,11 @@ text = "Order:"
 
 [node name="PatienceTimer" type="Timer" parent="." unique_id=1125396419]
 unique_name_in_owner = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=630482704]
+stream = ExtResource("32_gb62m")
+volume_db = -18.049
+autoplay = true
 
 [connection signal="pressed" from="AssemblyStationContainer/TrashButton" to="." method="_on_trash_button_pressed"]
 [connection signal="pressed" from="AssemblyStationContainer/TextureRect/BunsButton" to="." method="_on_buns_button_pressed"]
