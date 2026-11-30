@@ -18,7 +18,7 @@ var active_ingredient: int = 1
 @onready var score_label: Label = %ScoreLabel
 @onready var patience_label: Label = %PatienceLabel
 @onready var patience_timer: Timer = %PatienceTimer
-@onready var music_player: AudioStreamPlayer = %Music
+@onready var music_player: AudioStreamPlayer = %AudioPlayer
 
 @onready var ingredient_one: Node = %BurgerItemOne
 @onready var ingredient_two: Node = %BurgerItemTwo
@@ -41,6 +41,8 @@ func _ready() -> void:
     order_label.visible = false
     if Global.completed_tutroial:
         Global.new_customer.emit()
+    if music_player.playing:
+        music_player.play()
 
     zombie_dialogue.text = "Foood! Or you will be food."
 
