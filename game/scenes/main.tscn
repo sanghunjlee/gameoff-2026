@@ -13,12 +13,17 @@
 [ext_resource type="Texture2D" uid="uid://d02ss46fvbo0j" path="res://game/assets/burger-drawings/bun-bottom.png" id="8_q1x0e"]
 [ext_resource type="Texture2D" uid="uid://n82me52fpe7u" path="res://game/assets/assembly-station/patties.png" id="9_r75lq"]
 [ext_resource type="Texture2D" uid="uid://d2fa5oxnncqet" path="res://game/assets/assembly-station/pickles.png" id="10_cxktm"]
+[ext_resource type="Texture2D" uid="uid://dqq0waoh5f322" path="res://game/assets/assembly-station/chhese-hl.png" id="11_0tmyv"]
 [ext_resource type="Texture2D" uid="uid://unnb0aux0arp" path="res://game/assets/assembly-station/condiments.png" id="11_j51q3"]
 [ext_resource type="Texture2D" uid="uid://575020sirlas" path="res://game/assets/assembly-station/board.png" id="12_6mtf4"]
 [ext_resource type="Texture2D" uid="uid://8xdt2dlr8eam" path="res://game/assets/burger-drawings/ketchup.png" id="12_r75lq"]
 [ext_resource type="Texture2D" uid="uid://ce1x4ewocd3j3" path="res://game/assets/burger-drawings/mustard.png" id="13_cxktm"]
+[ext_resource type="Texture2D" uid="uid://4hrcq82ebcvj" path="res://game/assets/assembly-station/lettuce-hl.png" id="13_pjeer"]
 [ext_resource type="Texture2D" uid="uid://dqs5uqlgxbaj" path="res://game/assets/burger-drawings/maayo.png" id="14_aju45"]
+[ext_resource type="Texture2D" uid="uid://ctcl7yg2tkimc" path="res://game/assets/assembly-station/patty-hl.png" id="15_o24mn"]
+[ext_resource type="Texture2D" uid="uid://dsjuve6d6ufd0" path="res://game/assets/assembly-station/pickles-hl.png" id="17_o24mn"]
 [ext_resource type="PackedScene" uid="uid://mljpvx1bcnrn" path="res://game/scenes/order.tscn" id="18_q1x0e"]
+[ext_resource type="Texture2D" uid="uid://duxqf7x5npyvg" path="res://game/assets/assembly-station/condiments-hl.png" id="19_4y8en"]
 [ext_resource type="PackedScene" uid="uid://sdb0wmbu0k0e" path="res://game/scenes/burger_assembly.tscn" id="19_8g3t5"]
 
 [node name="Main" type="Control" unique_id=1877319954]
@@ -99,7 +104,7 @@ texture = ExtResource("4_ejk4j")
 layout_mode = 0
 offset_left = 63.0
 offset_top = -1.0
-offset_right = 131.0
+offset_right = 126.0
 offset_bottom = 69.0
 texture_normal = ExtResource("5_l3qal")
 texture_pressed = ExtResource("7_vief3")
@@ -126,50 +131,60 @@ item_0/icon = ExtResource("7_aju45")
 item_1/text = "bottom_bun"
 item_1/icon = ExtResource("8_q1x0e")
 
-[node name="CheeseButton" type="Button" parent="AssemblyStationContainer/TextureRect" unique_id=1485994082]
+[node name="CheeseButton" type="TextureButton" parent="AssemblyStationContainer/TextureRect" unique_id=1671535730]
 layout_mode = 0
-offset_left = 130.0
-offset_top = -2.0
-offset_right = 192.0
-offset_bottom = 68.0
-icon = ExtResource("7_12hk3")
-flat = true
+offset_left = 133.0
+offset_top = 1.0
+offset_right = 193.0
+offset_bottom = 73.0
+texture_normal = ExtResource("7_12hk3")
+texture_pressed = ExtResource("11_0tmyv")
+texture_hover = ExtResource("11_0tmyv")
+texture_focused = ExtResource("11_0tmyv")
 
-[node name="LettuceButton" type="Button" parent="AssemblyStationContainer/TextureRect" unique_id=776187992]
+[node name="LettuceButton" type="TextureButton" parent="AssemblyStationContainer/TextureRect" unique_id=688023681]
 layout_mode = 0
-offset_left = 196.0
-offset_top = 16.0
-offset_right = 262.0
-offset_bottom = 66.0
-icon = ExtResource("8_3v7cf")
-flat = true
+offset_left = 199.0
+offset_top = 19.0
+offset_right = 261.0
+offset_bottom = 71.0
+texture_normal = ExtResource("8_3v7cf")
+texture_pressed = ExtResource("13_pjeer")
+texture_hover = ExtResource("13_pjeer")
+texture_focused = ExtResource("13_pjeer")
 
-[node name="PattyButton" type="Button" parent="AssemblyStationContainer/TextureRect" unique_id=101908268]
+[node name="PattyButton" type="TextureButton" parent="AssemblyStationContainer/TextureRect" unique_id=622341165]
 layout_mode = 0
-offset_left = 266.0
-offset_top = -2.0
-offset_right = 322.0
-offset_bottom = 66.0
-icon = ExtResource("9_r75lq")
-flat = true
+offset_left = 273.0
+offset_top = 1.0
+offset_right = 331.0
+offset_bottom = 71.0
+texture_normal = ExtResource("9_r75lq")
+texture_pressed = ExtResource("15_o24mn")
+texture_hover = ExtResource("15_o24mn")
+texture_focused = ExtResource("15_o24mn")
 
-[node name="PickleButton" type="Button" parent="AssemblyStationContainer/TextureRect" unique_id=1026162038]
+[node name="PickleButton" type="TextureButton" parent="AssemblyStationContainer/TextureRect" unique_id=1318705166]
 layout_mode = 0
-offset_left = 330.0
-offset_top = 16.0
-offset_right = 404.0
-offset_bottom = 66.0
-icon = ExtResource("10_cxktm")
-flat = true
+offset_left = 333.0
+offset_top = 19.0
+offset_right = 409.0
+offset_bottom = 71.0
+texture_normal = ExtResource("10_cxktm")
+texture_pressed = ExtResource("17_o24mn")
+texture_hover = ExtResource("17_o24mn")
+texture_focused = ExtResource("17_o24mn")
 
-[node name="CondimentsButton" type="Button" parent="AssemblyStationContainer/TextureRect" unique_id=2084615856]
+[node name="CondimentsButton" type="TextureButton" parent="AssemblyStationContainer/TextureRect" unique_id=709783524]
 layout_mode = 0
-offset_left = 406.0
-offset_top = -56.0
-offset_right = 480.0
-offset_bottom = 66.0
-icon = ExtResource("11_j51q3")
-flat = true
+offset_left = 409.0
+offset_top = -53.0
+offset_right = 485.0
+offset_bottom = 71.0
+texture_normal = ExtResource("11_j51q3")
+texture_pressed = ExtResource("19_4y8en")
+texture_hover = ExtResource("19_4y8en")
+texture_focused = ExtResource("19_4y8en")
 
 [node name="CondimentsList" type="ItemList" parent="AssemblyStationContainer/TextureRect/CondimentsButton" unique_id=1364432087]
 unique_name_in_owner = true
