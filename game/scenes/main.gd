@@ -1,7 +1,7 @@
 extends Control
 
 signal pick_up_item(item)
-signal new_customer
+# signal new_customer
 signal order_completed(order)
 signal assemble(item)
 
@@ -18,6 +18,7 @@ var active_ingredient: int = 1
 @onready var score_label: Label = %ScoreLabel
 @onready var patience_label: Label = %PatienceLabel
 @onready var patience_timer: Timer = %PatienceTimer
+@onready var music_player: AudioStreamPlayer = %Music
 
 @onready var ingredient_one: Node = %BurgerItemOne
 @onready var ingredient_two: Node = %BurgerItemTwo
@@ -29,7 +30,7 @@ var active_ingredient: int = 1
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
     pick_up_item.connect(_on_pick_up_item)
-    new_customer.connect(_on_new_customer)
+    Global.new_customer.connect(_on_new_customer)
     order_completed.connect(_on_order_completed)
     assemble.connect(_on_assemble)
     patience_timer.timeout.connect(_on_patience_timer_run_out)
@@ -38,7 +39,8 @@ func _ready() -> void:
     buns_list.visible = false
     condiments_list.visible = false
     order_label.visible = false
-    new_customer.emit() 
+    if Global.completed_tutroial:
+        Global.new_customer.emit()
 
     zombie_dialogue.text = "Foood! Or you will be food."
 
@@ -59,10 +61,6 @@ func _on_pick_up_item(item: String) -> void:
 
 # Currently in used
 func _on_new_customer() -> void:
-    # zombie_dialogue.text = "Foood! Or you will be food."
-    # current_order = generate_order()
-    # show_order()
-    # Global.reset_patience()
     reset_patience_timer()
     patience_timer.start()
     Global.new_order.emit()
@@ -116,7 +114,7 @@ func _on_order_completed(order: Array) -> void:
     Global.order_completed += 1
     print('Amount of orders completed: ', Global.order_completed)
     # Global.current_order = []
-    new_customer.emit()
+    Global.new_customer.emit()
 
 # Functions to handle selected ingredients from UI button elements
 
@@ -224,7 +222,6 @@ func _on_score_updated() -> void:
 # Placeholder button for testing certain codes before implementing "Test" button
 func _on_generate_order_button_pressed() -> void:
     # print("Current Time Left: ", patience_timer.get_time_left())
-    # new_customer.emit()
     Global.new_order.emit()
     Global.order_completed += 5
     reset_patience_timer()
@@ -232,23 +229,23 @@ func _on_generate_order_button_pressed() -> void:
 func change_cursor_to_item(item: String) -> void:
     match item:
         'top_bun':
-            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/bun-top.png'))
+            Input.set_custom_mouse_cursor(load(Global.TOP_BUN_PATH))
         'bottom_bun':
-            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/bun-bottom.png'))
+            Input.set_custom_mouse_cursor(load(Global.BOTTOM_BUN_PATH))
         'pickle':
-            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/pickles.png'))
+            Input.set_custom_mouse_cursor(load(Global.PICKLES_PATH))
         'patty':
-            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/patty.png'))
+            Input.set_custom_mouse_cursor(load(Global.PATTY_PATH))
         'lettuce':
-            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/lettuce.png'))
+            Input.set_custom_mouse_cursor(load(Global.LETTUCE_PATH))
         'cheese':
-            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/cheese.png'))
+            Input.set_custom_mouse_cursor(load(Global.CHEESE_PATH))
         'mayo':
-            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/mayo.png'))
+            Input.set_custom_mouse_cursor(load(Global.MAYO_PATH))
         'mustard':
-            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/mustard.png'))
+            Input.set_custom_mouse_cursor(load(Global.MUSTARD_PATH))
         'ketchup':
-            Input.set_custom_mouse_cursor(load('res://game/assets/burger-ingredients/ketchup.png'))
+            Input.set_custom_mouse_cursor(load(Global.KETCHUP_PATH))
         _:
             Input.set_custom_mouse_cursor(load(''))
             print('No matching item found.')
@@ -256,4 +253,5 @@ func change_cursor_to_item(item: String) -> void:
 
 # Function to handle game over
 func game_over() -> void:
+    Input.set_custom_mouse_cursor(load(''))
     Global.change_scene(Global.GAMEOVER_SCENE)
