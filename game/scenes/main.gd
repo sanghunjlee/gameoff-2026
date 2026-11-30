@@ -114,6 +114,7 @@ func _on_order_completed(order: Array) -> void:
     var points: int = order.size() * 10 
     Global.add_score(points)
     Global.order_completed += 1
+    print('Amount of orders completed: ', Global.order_completed)
     # Global.current_order = []
     new_customer.emit()
 
@@ -204,8 +205,13 @@ func update_patience_timer() -> void:
         pass
     elif Global.order_completed <= 5:
         pass
-    elif Global.order_completed % 5 == 0:
-        Global.patience -= 5.0
+    elif Global.order_completed % 5 == 1:
+        var amount: float = 5.0
+        if Global.patience <=10:
+            amount = 2.0
+        print('Gloabl patience decreased')
+        Global.patience -= amount
+        zombie_dialogue.text = "NOT ENOUGH. \nMORE. FASTER."
 
 func _on_patience_timer_run_out() -> void:
     patience_timer.stop()
@@ -220,6 +226,8 @@ func _on_generate_order_button_pressed() -> void:
     # print("Current Time Left: ", patience_timer.get_time_left())
     # new_customer.emit()
     Global.new_order.emit()
+    Global.order_completed += 5
+    reset_patience_timer()
 
 func change_cursor_to_item(item: String) -> void:
     match item:
