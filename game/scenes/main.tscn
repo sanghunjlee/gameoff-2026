@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://d2o32ek5u8584" path="res://game/assets/assembly-station/buns.png" id="5_l3qal"]
 [ext_resource type="Texture2D" uid="uid://cd086d6sb4kf3" path="res://game/assets/assembly-station/cheese.png" id="7_12hk3"]
 [ext_resource type="Texture2D" uid="uid://568fdjk4ulla" path="res://game/assets/burger-drawings/bun-top.png" id="7_aju45"]
+[ext_resource type="Texture2D" uid="uid://b2j6itl1qt1qb" path="res://game/assets/assembly-station/buns-hl.png" id="7_vief3"]
 [ext_resource type="Texture2D" uid="uid://daslowtee3f08" path="res://game/assets/assembly-station/lettuce.png" id="8_3v7cf"]
 [ext_resource type="Texture2D" uid="uid://d02ss46fvbo0j" path="res://game/assets/burger-drawings/bun-bottom.png" id="8_q1x0e"]
 [ext_resource type="Texture2D" uid="uid://n82me52fpe7u" path="res://game/assets/assembly-station/patties.png" id="9_r75lq"]
@@ -94,14 +95,16 @@ offset_bottom = 297.0
 layout_mode = 2
 texture = ExtResource("4_ejk4j")
 
-[node name="BunsButton" type="Button" parent="AssemblyStationContainer/TextureRect" unique_id=629232372]
+[node name="BunsButton" type="TextureButton" parent="AssemblyStationContainer/TextureRect" unique_id=509369862]
 layout_mode = 0
-offset_left = 60.0
-offset_top = -4.0
-offset_right = 128.0
-offset_bottom = 66.0
-icon = ExtResource("5_l3qal")
-flat = true
+offset_left = 63.0
+offset_top = -1.0
+offset_right = 131.0
+offset_bottom = 69.0
+texture_normal = ExtResource("5_l3qal")
+texture_pressed = ExtResource("7_vief3")
+texture_hover = ExtResource("7_vief3")
+texture_focused = ExtResource("7_vief3")
 
 [node name="MarginContainer" type="MarginContainer" parent="AssemblyStationContainer/TextureRect/BunsButton" unique_id=464252938]
 layout_mode = 0
