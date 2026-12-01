@@ -103,7 +103,6 @@ offset_left = 171.0
 offset_top = 148.0
 offset_right = 499.0
 offset_bottom = 171.0
-text = "Food!  Or you will be food!"
 horizontal_alignment = 1
 
 [node name="DialogueTimer" type="Timer" parent="Background/ZombieDialogue" unique_id=623546557]

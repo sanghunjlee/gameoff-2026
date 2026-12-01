@@ -53,7 +53,6 @@ func _ready() -> void:
     order_label.visible = false
     if Global.completed_tutroial:
         Global.new_customer.emit()
-        zombie_dialogue.text = "Foood! Or you will be food."
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -84,6 +83,12 @@ func _on_new_customer() -> void:
     if audio_player_sfx.playing:
         await audio_player_sfx.finished
     play_sfx(growl_1_sfx)
+    
+    if animation_player.is_playing():
+        await animation_player.animation_finished
+    do_zombie_dialogue("Foood! Or you will be food.")
+
+
 # Functions to handle burger assembly
 
 # Called when adding an item to the burger by pressing on the assembly area
