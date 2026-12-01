@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sdb0wmbu0k0e"]
 
-[ext_resource type="Script" uid="uid://du0gjwpfjyrq2" path="res://burger_assembly.gd" id="1_xpgea"]
+[ext_resource type="Script" uid="uid://du0gjwpfjyrq2" path="res:// game/scenes/burger_assembly.gd" id="1_xpgea"]
 [ext_resource type="Texture2D" uid="uid://b2boifoghqgvd" path="res://game/assets/burger-ingredients/bun-bottom.png" id="2_rsoul"]
 [ext_resource type="Texture2D" uid="uid://bkm48n27cv08m" path="res://game/assets/burger-ingredients/patty.png" id="3_62dhn"]
 [ext_resource type="Texture2D" uid="uid://cxrin858subr6" path="res://game/assets/burger-ingredients/cheese.png" id="4_xte6h"]
