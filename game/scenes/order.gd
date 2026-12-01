@@ -5,7 +5,7 @@ extends VBoxContainer
 const  TOP_BUN_PATH: String = 'res://game/assets/burger-drawings/bun-top.png'
 const BOTTOM_BUN_PATH: String = 'res://game/assets/burger-drawings/bun-bottom.png'
 const CHEESE_PATH: String = 'res://game/assets/burger-drawings/chhees.png'
-const LETTUCE_PATH: String = 'res://game/assets/burger-drawings/lettuce (2).png'
+const LETTUCE_PATH: String = 'res://game/assets/burger-drawings/lettuce.png'
 const PATTY_PATH: String = 'res://game/assets/burger-drawings/patty.png'
 const PICKLES_PATH: String = 'res://game/assets/burger-drawings/pickles.png'
 const MAYO_PATH: String = 'res://game/assets/burger-drawings/maayo.png'

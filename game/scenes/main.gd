@@ -109,7 +109,7 @@ func _on_done_button_pressed() -> void:
         do_zombie_dialogue("Yum! Safe for now.")
         order_completed.emit(burger_items)
     else:
-        print("Incorrect order. Expected: ", current_order)
+        print("Incorrect order. Expected: ", Global.current_order)
         do_zombie_dialogue("Wrong order. Game Over.")
         patience_timer.stop()
         patience_timer.timeout.emit()
