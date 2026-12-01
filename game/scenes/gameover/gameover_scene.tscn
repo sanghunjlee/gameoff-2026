@@ -176,7 +176,7 @@ text = "Lead Programmer:	Sock
 Lead Composer:	Soap
 Lead Artist:	Kyo"
 vertical_alignment = 1
-tab_stops = PackedFloat32Array(58)
+tab_stops = PackedFloat32Array(68)
 
 [node name="ThankYou" type="Label" parent="MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=1670271061]
 layout_mode = 2

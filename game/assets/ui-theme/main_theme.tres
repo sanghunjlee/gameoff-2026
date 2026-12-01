@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://cjn4kvs0jg24o"]
 
 [ext_resource type="Texture2D" uid="uid://c0jbeugpocfjn" path="res://game/assets/ui-theme/receipt-texture.png" id="1_m1y1j"]
+[ext_resource type="FontFile" uid="uid://c5c50jlqjxquk" path="res://game/assets/pixel-font/sooopy.ttf" id="2_vp3jw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mkxw"]
 content_margin_left = 4.0
@@ -58,11 +59,8 @@ texture_margin_top = 2.0
 texture_margin_right = 2.0
 texture_margin_bottom = 2.0
 
-[sub_resource type="SystemFont" id="SystemFont_vp3jw"]
-font_names = PackedStringArray("Consolas", "Sans-Serif")
-
 [resource]
-default_font = SubResource("SystemFont_vp3jw")
+default_font = ExtResource("2_vp3jw")
 Button/colors/font_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
 Button/colors/font_disabled_color = Color(0.627451, 0.627451, 0.627451, 1)
 Button/colors/font_focus_color = Color(0.3137255, 0.3137255, 0.3137255, 1)

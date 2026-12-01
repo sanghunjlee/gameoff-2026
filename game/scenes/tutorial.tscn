@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://d1rybmi505qnn"]
 
 [ext_resource type="Script" uid="uid://b2fmi1qb53p2g" path="res://game/scenes/tutorial.gd" id="1_tqdgp"]
-[ext_resource type="Texture2D" uid="uid://c0jbeugpocfjn" path="res://game/assets/ui-theme/receipt-texture.png" id="2_r5dsv"]
 [ext_resource type="Theme" uid="uid://cjn4kvs0jg24o" path="res://game/assets/ui-theme/main_theme.tres" id="3_4ieyl"]
 [ext_resource type="Texture2D" uid="uid://n82me52fpe7u" path="res://game/assets/assembly-station/patties.png" id="3_k0r8g"]
 [ext_resource type="Texture2D" uid="uid://ctcl7yg2tkimc" path="res://game/assets/assembly-station/patty-hl.png" id="4_6hpki"]
@@ -31,41 +30,59 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5882353)
 
-[node name="Note" type="TextureRect" parent="ColorRect" unique_id=1327249032]
+[node name="Note" type="PanelContainer" parent="ColorRect" unique_id=2092970483]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 133.0
-offset_top = 14.0
-offset_right = 504.0
-offset_bottom = 343.0
-texture = ExtResource("2_r5dsv")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -196.0
+offset_top = -156.0
+offset_right = 196.0
+offset_bottom = 156.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_4ieyl")
 
 [node name="MarginContainer" type="MarginContainer" parent="ColorRect/Note" unique_id=1514231731]
-custom_minimum_size = Vector2(20, 20)
-layout_mode = 0
-offset_left = 7.0
-offset_top = 6.0
-offset_right = 362.0
-offset_bottom = 64.0
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/Note/MarginContainer" unique_id=346844268]
 layout_mode = 2
+size_flags_vertical = 0
 
-[node name="Label2" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=956847006]
+[node name="HBoxContainer5" type="HBoxContainer" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=476150161]
 layout_mode = 2
+
+[node name="Label2" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=956847006]
+layout_mode = 2
+size_flags_horizontal = 3
 theme = ExtResource("3_4ieyl")
 text = "TUTORIAL"
+
+[node name="Button" type="Button" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer5" unique_id=1207383612]
+layout_mode = 2
+theme = ExtResource("3_4ieyl")
+theme_override_colors/font_hover_color = Color(0.8745098, 0.14509805, 0.3254902, 1)
+text = "X"
+flat = true
 
 [node name="Label3" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=1425930919]
 layout_mode = 2
 theme = ExtResource("3_4ieyl")
-text = "-----------------------------------------"
+text = "---------------------------------------------"
 horizontal_alignment = 1
 
-[node name="HFlowContainer" type="HFlowContainer" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=1224799827]
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=1972438419]
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer" unique_id=1016290049]
+[node name="TextureButton" type="TextureButton" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1016290049]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture_normal = ExtResource("3_k0r8g")
@@ -75,22 +92,22 @@ texture_focused = ExtResource("4_6hpki")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer" unique_id=1554000976]
+[node name="Label" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1554000976]
 layout_mode = 2
 theme = ExtResource("3_4ieyl")
-text = "< - Click ingredient to grab item."
+text = "< - Click ingredient to grab item"
 
-[node name="HFlowContainer3" type="HFlowContainer" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=106577841]
+[node name="HBoxContainer2" type="HBoxContainer" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=1339214797]
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer3" unique_id=1670444324]
+[node name="TextureButton" type="TextureButton" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1670444324]
 custom_minimum_size = Vector2(80, 50)
 layout_mode = 2
 texture_normal = ExtResource("5_i75cc")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="DemoPatty" type="TextureRect" parent="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer3/TextureButton" unique_id=987716694]
+[node name="DemoPatty" type="TextureRect" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer2/TextureButton" unique_id=987716694]
 unique_name_in_owner = true
 layout_mode = 0
 offset_right = 40.0
@@ -101,15 +118,15 @@ offset_transform_position = Vector2(18, 10)
 mouse_filter = 2
 texture = ExtResource("6_4ieyl")
 
-[node name="Label2" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer3" unique_id=534642408]
+[node name="Label2" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=534642408]
 layout_mode = 2
 theme = ExtResource("3_4ieyl")
-text = "< - Click to assemble burger."
+text = "< - Click to assemble burger"
 
-[node name="HFlowContainer2" type="HFlowContainer" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=1385480534]
+[node name="HBoxContainer3" type="HBoxContainer" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=1531848923]
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer2" unique_id=322036660]
+[node name="TextureButton" type="TextureButton" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=322036660]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture_normal = ExtResource("5_6hpki")
@@ -119,15 +136,15 @@ texture_focused = ExtResource("8_ydge4")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Label2" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer2" unique_id=1862161286]
+[node name="Label2" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1862161286]
 layout_mode = 2
 theme = ExtResource("3_4ieyl")
-text = "< - Click trash can to discard."
+text = "< - Click trash can to discard"
 
-[node name="HFlowContainer4" type="HFlowContainer" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=1010303438]
+[node name="HBoxContainer4" type="HBoxContainer" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=1071505300]
 layout_mode = 2
 
-[node name="BocButton" type="TextureButton" parent="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer4" unique_id=880575882]
+[node name="BocButton" type="TextureButton" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=880575882]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture_normal = ExtResource("10_6de8c")
@@ -136,42 +153,26 @@ texture_hover = ExtResource("12_gvf3p")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="Label2" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer4" unique_id=1329701899]
+[node name="Label2" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1329701899]
 layout_mode = 2
 theme = ExtResource("3_4ieyl")
-text = "< - Click box to deliver burger."
+text = "< - Click box to deliver burger"
 
 [node name="Label4" type="Label" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=995202414]
 layout_mode = 2
 theme = ExtResource("3_4ieyl")
-text = "-----------------------------------------"
+text = "---------------------------------------------"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="ColorRect/Note" unique_id=1207383612]
-layout_mode = 0
-offset_left = 347.0
-offset_top = 6.0
-offset_right = 364.0
-offset_bottom = 27.0
-theme = ExtResource("3_4ieyl")
-theme_override_colors/font_hover_color = Color(0.8745098, 0.14509805, 0.3254902, 1)
-text = "X"
-flat = true
-
-[node name="FinishButton" type="Button" parent="ColorRect/Note" unique_id=780232928]
-layout_mode = 0
-offset_left = 148.0
-offset_top = 287.0
-offset_right = 229.0
-offset_bottom = 318.0
-scale = Vector2(0.9980349, 1)
+[node name="FinishButton" type="Button" parent="ColorRect/Note/MarginContainer/VBoxContainer" unique_id=780232928]
+layout_mode = 2
 theme = ExtResource("3_4ieyl")
 theme_override_colors/font_hover_color = Color(0.8745098, 0.14509805, 0.3254902, 1)
 text = "Close"
 flat = true
 
-[connection signal="pressed" from="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer/TextureButton" to="." method="_on_demo_ingredient_pressed"]
-[connection signal="pressed" from="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer3/TextureButton" to="." method="_on_board_button_pressed"]
-[connection signal="pressed" from="ColorRect/Note/MarginContainer/VBoxContainer/HFlowContainer2/TextureButton" to="." method="_on_trash_button_pressed"]
-[connection signal="pressed" from="ColorRect/Note/Button" to="." method="_on_finish_button_pressed"]
-[connection signal="pressed" from="ColorRect/Note/FinishButton" to="." method="_on_finish_button_pressed"]
+[connection signal="pressed" from="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer5/Button" to="." method="_on_finish_button_pressed"]
+[connection signal="pressed" from="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer/TextureButton" to="." method="_on_demo_ingredient_pressed"]
+[connection signal="pressed" from="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer2/TextureButton" to="." method="_on_board_button_pressed"]
+[connection signal="pressed" from="ColorRect/Note/MarginContainer/VBoxContainer/HBoxContainer3/TextureButton" to="." method="_on_trash_button_pressed"]
+[connection signal="pressed" from="ColorRect/Note/MarginContainer/VBoxContainer/FinishButton" to="." method="_on_finish_button_pressed"]

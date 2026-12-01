@@ -1,6 +1,6 @@
 extends Control
 
-@onready var this_note: TextureRect = %Note
+@onready var this_note: PanelContainer = %Note
 @onready var demo_patty: TextureRect = %DemoPatty
 
 # Called when the node enters the scene tree for the first time.
