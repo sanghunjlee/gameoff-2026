@@ -46,7 +46,7 @@ texture_margin_bottom = 8.0
 
 [sub_resource type="Animation" id="Animation_m6nss"]
 resource_name = "new_animation"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false

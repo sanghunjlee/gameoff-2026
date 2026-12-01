@@ -5,6 +5,7 @@ signal new_order
 signal game_paused
 signal game_resumed
 signal new_customer
+signal patience_decreased
 
 const TITLE_SCENE: StringName = &"uid://buygd0g5uuhvw"
 const MAIN_SCENE: StringName = &"uid://bdhposm1k8t6u"
@@ -50,6 +51,7 @@ func add_score(points: int) -> void:
 
 func decrease_patience(amount: float) -> void:
     patience -= amount
+    patience_decreased.emit()
     # print("Patience decreased. Current patience: %d" % patience)
 
 func reset_patience() -> void:
@@ -60,7 +62,7 @@ func reset_game() -> void:
     order_completed = 0
     current_order = []
     reset_patience()
-    Input.set_custom_mouse_cursor(load(''))
+    Input.set_custom_mouse_cursor(null)
 
 func pause_game() -> void:
     is_paused = true

@@ -21,9 +21,11 @@ var active_ingredient: int = 1
 @onready var score_label: Label = %ScoreLabel
 @onready var timer_clock: TimerClock = %TimerClock
 @onready var patience_timer: Timer = %PatienceTimer
+@onready var impatience_indicator: ColorRect = %ImpatienceIndicator
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var audio_player_sfx: AudioStreamPlayer = %AudioStreamPlayerSFX
 @onready var dialogue_timer: Timer = %DialogueTimer
+@onready var impatience_timer: Timer = %ImpatienceTimer
 
 @onready var ingredient_one: Node = %BurgerItemOne
 @onready var ingredient_two: Node = %BurgerItemTwo
@@ -49,10 +51,13 @@ func _ready() -> void:
     Global.score_updated.connect(_on_score_updated)
     Global.game_paused.connect(_on_game_paused)
     Global.game_resumed.connect(_on_game_resumed)
+    #Global.patience_decreased.connect(_on_patience_decreased)
+    #impatience_timer.timeout.connect(_on_impatience_timer_timeout)
 
     buns_popup.visible = false
     condiments_popup.visible = false
     order_label.visible = false
+    impatience_indicator.visible = false
     if Global.completed_tutroial:
         Global.new_customer.emit()
 
@@ -68,7 +73,6 @@ func _process(delta: float) -> void:
 func _on_pick_up_item(item: String) -> void:
     held_item = item
     print("Picked up item: %s" % held_item)
-    # ingredient.show_ingredient(held_item)
     change_cursor_to_item(held_item)
         
 
@@ -264,12 +268,22 @@ func update_patience_timer() -> void:
         if Global.patience <= 10:
             amount = 2.0
         print('Gloabl patience decreased')
-        Global.patience -= amount
+        Global.decrease_patience(amount)
         do_zombie_dialogue("NOT ENOUGH. MORE. FASTER.")
+
+#func _on_patience_decreased() -> void:
+    #print("Patience decreased. Current patience: %d" % Global.patience)
+    #impatience_timer.set_wait_time(0.5)
+    #impatience_indicator.visible = true
+    #impatience_timer.start()
+
+#func _on_impatience_timer_timeout() -> void:
+    #impatience_timer.stop()
+    #impatience_indicator.visible = false
 
 func _on_patience_timer_run_out() -> void:
     patience_timer.stop()
-    do_zombie_dialogue("Game over!")
+    do_zombie_dialogue("YOU. ARE. FOOD.")
     # give some time to mourn
     await get_tree().create_timer(0.8).timeout
     game_over()
@@ -329,6 +343,8 @@ func _on_game_paused() -> void:
 func game_over() -> void:
     Input.set_custom_mouse_cursor(load(''))
     Global.change_scene(Global.GAMEOVER_SCENE)
+
+# Functions to handle audio playback and dialogue
 
 func play_sfx(sfx: AudioStream) -> void:
     audio_player_sfx.stream = sfx

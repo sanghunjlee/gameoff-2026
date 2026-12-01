@@ -36,6 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://hliphncbe0lc" path="res://game/assets/assembly-station/box-hover.png" id="27_up76o"]
 [ext_resource type="PackedScene" uid="uid://bpcothx26bjxd" path="res://game/scenes/order_sheet.tscn" id="31_2k0y4"]
 [ext_resource type="AudioStream" uid="uid://7hqo8ms5iusi" path="res://game/assets/sfx/project46.ogg" id="32_gb62m"]
+[ext_resource type="Script" uid="uid://cm7qexyjsptas" path="res://game/scenes/audio_stream_player_music.gd" id="36_it4cv"]
 
 [sub_resource type="Animation" id="Animation_l2mdx"]
 length = 0.001
@@ -132,6 +133,19 @@ offset_left = 517.0
 offset_top = 12.0
 offset_right = 624.0
 offset_bottom = 67.0
+
+[node name="ImpatienceIndicator" type="ColorRect" parent="Background" unique_id=298631528]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 220.0
+offset_top = 4.0
+offset_right = 420.0
+offset_bottom = 146.0
+mouse_filter = 2
+color = Color(1, 0.571104, 0.5086056, 0.5137255)
+
+[node name="ImpatienceTimer" type="Timer" parent="Background/ImpatienceIndicator" unique_id=672267467]
+unique_name_in_owner = true
 
 [node name="OrderSheet" parent="." unique_id=900388759 instance=ExtResource("31_2k0y4")]
 layout_mode = 0
@@ -384,10 +398,12 @@ text = "Order:"
 unique_name_in_owner = true
 
 [node name="AudioStreamPlayerMusic" type="AudioStreamPlayer" parent="." unique_id=630482704]
+unique_name_in_owner = true
 stream = ExtResource("32_gb62m")
 volume_db = -18.049
 autoplay = true
 parameters/looping = true
+script = ExtResource("36_it4cv")
 
 [node name="AudioStreamPlayerSFX" type="AudioStreamPlayer" parent="." unique_id=1026575980]
 unique_name_in_owner = true
