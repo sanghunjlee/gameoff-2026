@@ -283,28 +283,35 @@ func _on_generate_order_button_pressed() -> void:
     reset_patience_timer()
 
 func change_cursor_to_item(item: String) -> void:
+    var cursor_texture: CompressedTexture2D = null
     match item:
         'top_bun':
-            Input.set_custom_mouse_cursor(load(Global.TOP_BUN_PATH))
+            cursor_texture = load(Global.TOP_BUN_PATH)
         'bottom_bun':
-            Input.set_custom_mouse_cursor(load(Global.BOTTOM_BUN_PATH))
+            cursor_texture = load(Global.BOTTOM_BUN_PATH)
         'pickle':
-            Input.set_custom_mouse_cursor(load(Global.PICKLES_PATH))
+            cursor_texture = load(Global.PICKLES_PATH)
         'patty':
-            Input.set_custom_mouse_cursor(load(Global.PATTY_PATH))
+            cursor_texture = load(Global.PATTY_PATH)
         'lettuce':
-            Input.set_custom_mouse_cursor(load(Global.LETTUCE_PATH))
+            cursor_texture = load(Global.LETTUCE_PATH)
         'cheese':
-            Input.set_custom_mouse_cursor(load(Global.CHEESE_PATH))
+            cursor_texture = load(Global.CHEESE_PATH)
         'mayo':
-            Input.set_custom_mouse_cursor(load(Global.MAYO_PATH))
+            cursor_texture = load(Global.MAYO_PATH)
         'mustard':
-            Input.set_custom_mouse_cursor(load(Global.MUSTARD_PATH))
+            cursor_texture = load(Global.MUSTARD_PATH)
         'ketchup':
-            Input.set_custom_mouse_cursor(load(Global.KETCHUP_PATH))
+            cursor_texture = load(Global.KETCHUP_PATH)
         _:
-            Input.set_custom_mouse_cursor(load(''))
+            cursor_texture = null
             print('No matching item found.')
+    var cursor_image: Image = cursor_texture.get_image()
+    if cursor_image.is_compressed():
+        cursor_image.decompress()
+    var aspect_ratio: float = cursor_image.get_width() * 1.0 / cursor_image.get_height()
+    cursor_image.resize(64, int(64 / aspect_ratio), Image.INTERPOLATE_NEAREST)
+    Input.set_custom_mouse_cursor(cursor_image)
 
 
 # Functions to handle game state changes
