@@ -48,28 +48,30 @@ func show_all() -> void:
     ingredient_five.visible = true
     ingredient_six.visible = true
 
-# Helper function to generate a random order for the customer
+# Function to generate and display a random order for the customer
 func _on_order_generated() -> void:
     reset_order()
     var num_items: int = randi() % 6 + 1 # Up to Six Ingredients, Between 1 and 6 items
     var possible_items: Array = ["top_bun", "bottom_bun", "pickle", "patty", "lettuce", "cheese", "mayo", "mustard", "ketchup"]
-    
+    var order_texture: Texture2D = null
+
     for i in range(num_items):
         var item: String = possible_items[randi() % possible_items.size()]
         var path: String = choose_path(item)
+        order_texture = load(path)
         match i:
             0:
-                ingredient_one.texture = load(path)
+                ingredient_one.texture = order_texture
             1:
-                ingredient_two.texture = load(path)
+                ingredient_two.texture = order_texture
             2:
-                ingredient_three.texture = load(path)
+                ingredient_three.texture = order_texture
             3:
-                ingredient_four.texture = load(path)
+                ingredient_four.texture = order_texture
             4:
-                ingredient_five.texture = load(path)
+                ingredient_five.texture = order_texture
             5:
-                ingredient_six.texture = load(path)
+                ingredient_six.texture = order_texture
             _:
                 pass
                 print('Exceed order array limit')

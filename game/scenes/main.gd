@@ -38,6 +38,8 @@ var active_ingredient: int = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+    Global.reset_game()
+
     dialogue_timer.timeout.connect(_on_dialogue_timer_timeout)
     pick_up_item.connect(_on_pick_up_item)
     Global.new_customer.connect(_on_new_customer)
