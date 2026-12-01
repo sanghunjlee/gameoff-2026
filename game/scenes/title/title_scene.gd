@@ -6,8 +6,14 @@ extends Control
 @onready var anim_player: AnimationPlayer = $AnimationPlayer
 
 func _ready():
+    if OS.has_feature("web"):
+        quit_button.queue_free()
+    
     start_button.disabled = true
-    quit_button.disabled = true
+    
+    if !OS.has_feature("web"):
+        quit_button.disabled = true
+    
     update_server_label()
 
     if anim_player != null:
@@ -15,7 +21,8 @@ func _ready():
         await anim_player.animation_finished
 
         start_button.disabled = false
-        quit_button.disabled = false
+        if !OS.has_feature("web"):
+            quit_button.disabled = false
         
         anim_player.play("idle")
 

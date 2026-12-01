@@ -72,4 +72,7 @@ func resume_game() -> void:
 
 # Quitting game
 func quit_game() -> void:
-    get_tree().quit()
+    if OS.has_feature("web"):
+        change_scene(Global.TITLE_SCENE)
+    else:
+        get_tree().quit()
